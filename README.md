@@ -5,6 +5,8 @@ time-travel playback and clip download, motion detection with event browsing, an
 all served from your own hardware. The live view plays a fragmented-MP4 stream in any modern browser (MSE),
 falling back to still-image polling automatically.
 
+Docs: [user guide](docs/guide.md) · [how it works](docs/how-it-works.md).
+
 ## Installation
 
 These instructions are for Raspberry Pi OS and other flavors of Debian Linux (including Ubuntu). The app works on
