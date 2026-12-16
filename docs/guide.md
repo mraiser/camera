@@ -10,7 +10,7 @@ You can also watch the camera from your other devices. On another device, the ca
 
 ## Before you start
 
-- Camera is installed and active on the device that has the camera. To install it, open the **Development** app, choose **git import** and import `https://github.com/mraiser/camera.git`. Restart Newbound once when it asks.
+- Camera is installed and active on the device that has the camera. To install it, open the **Development** app, press **⎇ git** at the top, then **⇩ import from git**, and import `https://github.com/mraiser/camera.git`. Restart Newbound once when it asks.
 - `ffmpeg` is installed on that device. Camera uses it for every kind of camera.
 - On Linux, a USB camera also needs `v4l2-ctl` (on Debian, Ubuntu and Raspberry Pi OS it is in the `v4l-utils` package). A Raspberry Pi camera on the ribbon cable needs `rpicam-vid` and `rpicam-still` (or the older `libcamera-vid` and `libcamera-still`), which Raspberry Pi OS includes.
 - On a Mac, install `ffmpeg` with `brew install ffmpeg`. Then allow the camera for the app that Newbound runs in (for example Terminal), in System Settings > Privacy & Security > Camera.
