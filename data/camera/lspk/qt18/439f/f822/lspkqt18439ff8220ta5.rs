@@ -314,6 +314,17 @@ fn open_camera(tpid:String) {
       if !first {
         if streaming {
           println!("Camera stream lost; retrying until {} is back", device);
+          // Newbound's Alerts ("camera.offline", off until switched on in
+          // Settings -> Alerts): once per outage, like the line above.
+          let mut a = DataObject::new();
+          a.put_string("kind", "camera.offline");
+          a.put_string("title", "Camera went offline");
+          a.put_string("body", "It was unplugged or stopped sending video. Camera keeps trying to reconnect.");
+          a.put_string("url", "../camera/index.html");
+          a.put_string("tag", "camera-offline");
+          let mut d = DataObject::new();
+          d.put_object("alert", a);
+          fire_event("app", "NOTIFY", d);
           streaming = false;
           outage_said = true;
         }

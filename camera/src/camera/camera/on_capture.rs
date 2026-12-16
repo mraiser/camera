@@ -162,6 +162,25 @@ if settings.has("motion") && settings.get_boolean("motion"){
         event = DataArray::new();
         meta.put_array("current_event", event.clone());
         fire_event("camera", "motion_begin", event_frame.clone());
+        // Newbound's Alerts ("camera.motion", off until switched on in
+        // Settings -> Alerts): at most one a minute, and the same tag replaces
+        // the last one. An older Newbound has no NOTIFY handler, and the event
+        // goes nowhere.
+        {
+          static LAST_ALERT: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(0);
+          if timestamp - LAST_ALERT.load(std::sync::atomic::Ordering::Relaxed) >= 60_000 {
+            LAST_ALERT.store(timestamp, std::sync::atomic::Ordering::Relaxed);
+            let mut a = DataObject::new();
+            a.put_string("kind", "camera.motion");
+            a.put_string("title", "Motion seen");
+            a.put_string("body", "The camera saw movement. Open Camera to watch it.");
+            a.put_string("url", "../camera/index.html");
+            a.put_string("tag", "camera-motion");
+            let mut d = DataObject::new();
+            d.put_object("alert", a);
+            fire_event("app", "NOTIFY", d);
+          }
+        }
       }
 
       event.push_object(event_frame);
