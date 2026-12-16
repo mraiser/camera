@@ -143,7 +143,7 @@ Everywhere else
 - The settings are in `runtime/camera/botd.properties` in the Newbound folder.
 - Camera records video only. It never records sound.
 - Old recordings are deleted after 2 days. Nothing is kept longer unless you change that setting.
-- When you watch from another device, the video goes directly over the encrypted connection between the two devices. Nobody sits in the middle.
+- When you watch from another device, the video goes directly over the encrypted connection between the two devices. No other server handles it.
 - The preview in **Settings** uses short-lived picture files in the system's temporary folder. Each one is deleted after 10 seconds.
 
 ## What it doesn't do yet
