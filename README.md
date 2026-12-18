@@ -5,6 +5,8 @@ time-travel playback and clip download, motion detection with event browsing, an
 all served from your own hardware. The live view plays a fragmented-MP4 stream in any modern browser (MSE),
 falling back to still-image polling automatically.
 
+Docs: [user guide](docs/guide.md) · [how it works](docs/how-it-works.md).
+
 ## Installation
 
 These instructions are for Raspberry Pi OS and other flavors of Debian Linux (including Ubuntu). The app works on
@@ -88,6 +90,18 @@ its own concern — bring them into the environment alongside it:
 
 When Newbound launches for the first time it opens the "Applications" app with inactive apps hidden. Click the
 toggle switch to show the Camera app, select it, then click **ACTIVATE**.
+
+## Alerts
+
+On a Newbound with Alerts (mraiser/newbound#76), Settings → Alerts has two
+Camera switches, both **off** until you turn them on:
+
+- **Motion seen**: a pop-up (or system notification) when motion detection
+  starts an event; at most one a minute.
+- **Camera went offline**: once per outage, when a streaming camera stops.
+
+The kinds are declared in `data/camera/_ASSETS/alerts.json`. An older
+Newbound: nothing changes.
 
 ## Useful config files
 

@@ -2,39 +2,10 @@ use ndata::dataobject::DataObject;
 use ndata::dataarray::DataArray;
 use flowlang::flowlang::system::system_call::system_call;
 
-pub fn execute(_: DataObject) -> DataObject {
-    use std::panic;
-    let ax = panic::catch_unwind(panic::AssertUnwindSafe(|| {
+pub fn execute(o: DataObject) -> DataObject {
+    ::flowlang::rustcmd::guard(&o, &[], || {
         available()
-    }));
-    match ax {
-        Ok(ax) => {
-            let mut result_obj = DataObject::new();
-    result_obj.put_object("a", ax);
-            result_obj
-        }
-        Err(err) => {
-            let mut err_obj = DataObject::new();
-            err_obj.put_string("status", "err");
-
-            let msg = if let Some(s) = err.downcast_ref::<&str>() {
-                s.to_string()
-            } else if let Some(s) = err.downcast_ref::<String>() {
-                s.clone()
-            } else {
-                "Unknown panic occurred".to_string()
-            };
-
-            err_obj.put_string("msg", &msg);
-            // Wrapped in the same `a` envelope a successful return uses.
-            // Unwrapped, callers that unpack the envelope (newbound's
-            // format_result, for one) report an opaque 500 — "Not an object:
-            // DString(\"err\")" — instead of this message.
-            let mut result_obj = DataObject::new();
-            result_obj.put_object("a", err_obj);
-            result_obj
-        }
-    }
+    })
 }
 
 pub fn available() -> DataObject {
@@ -248,7 +219,12 @@ pub fn ffmpeg_input_args(os:&str, device:&str, width:i64, height:i64, fps:i64) -
     let name = &device["dshow:".len()..];
     if name.trim().len() == 0 || name.contains('"') { return None; }
     let input = "video=".to_string()+name;
-    return Some(["-f", "dshow", "-framerate", &fps, "-video_size", &size, "-i", &input].iter().map(|s| s.to_string()).collect());
+    // No -framerate on the input: DirectShow refuses the whole open ("Could
+    // not set video options") when the camera has no mode at that rate - a
+    // Sony ZV-1 offers 1280x720 at 25 fps only. Take the camera's own rate
+    // and convert to the configured one with -r on the output, so the 2 s
+    // keyframe cadence (ffmpeg_encode_args, the DVR segmenter) still holds.
+    return Some(["-f", "dshow", "-video_size", &size, "-i", &input, "-r", &fps].iter().map(|s| s.to_string()).collect());
   }
   None
 }

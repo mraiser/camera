@@ -30,11 +30,15 @@
    bar fit inside the window - at most 1280px wide, and no wider than the
    window's height allows at the camera's own ratio (--cam-ratio, set by
    camera.dvr's adjustSizes; 16:9 until it answers). 150px is the
-   titlebar, the tab bar and a little air. The Peers panel tile is
-   bounded by the panel and keeps its full width. */
+   titlebar, the tab bar and a little air. --cam-below is the open tab's
+   content (DVR pickers and strip, Events strip; 0 on Live), set by
+   camera.dvr, so those controls start inside the window too (rollout
+   audit 2026-12-18, Camera #8); the picture never gets narrower than
+   320px. The Peers panel tile is bounded by the panel and keeps its
+   full width. */
 #dvrgoeshere .dvr-wrap {
-  max-width: min(1280px, calc((100vh - 150px) * var(--cam-ratio, 1.7778)));
-  max-width: min(1280px, calc((100dvh - 150px) * var(--cam-ratio, 1.7778)));
+  max-width: min(1280px, max(320px, calc((100vh - 150px - var(--cam-below, 0px)) * var(--cam-ratio, 1.7778))));
+  max-width: min(1280px, max(320px, calc((100dvh - 150px - var(--cam-below, 0px)) * var(--cam-ratio, 1.7778))));
   padding-top: 12px;
 }
 

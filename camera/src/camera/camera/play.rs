@@ -18,49 +18,10 @@ use flowlang::flowlang::system::system_call::system_call;
 use crate::camera::camera::available::is_libcamera;
 
 pub fn execute(o: DataObject) -> DataObject {
-    use std::panic;
-    for p in ["nn_path"] {
-        if !o.has(p) {
-            let mut e = DataObject::new();
-            e.put_string("status", "err");
-            e.put_string("msg", &format!("missing required parameter: {}", p));
-            let mut result_obj = DataObject::new();
-            result_obj.put_object("a", e);
-            return result_obj;
-        }
-    }
-    let ax = panic::catch_unwind(panic::AssertUnwindSafe(|| {
+    ::flowlang::rustcmd::guard(&o, &["nn_path"], || {
         let arg_0: String = o.get_string("nn_path");
         play(arg_0)
-    }));
-    match ax {
-        Ok(ax) => {
-            let mut result_obj = DataObject::new();
-    result_obj.put_string("a", &ax);
-            result_obj
-        }
-        Err(err) => {
-            let mut err_obj = DataObject::new();
-            err_obj.put_string("status", "err");
-
-            let msg = if let Some(s) = err.downcast_ref::<&str>() {
-                s.to_string()
-            } else if let Some(s) = err.downcast_ref::<String>() {
-                s.clone()
-            } else {
-                "Unknown panic occurred".to_string()
-            };
-
-            err_obj.put_string("msg", &msg);
-            // Wrapped in the same `a` envelope a successful return uses.
-            // Unwrapped, callers that unpack the envelope (newbound's
-            // format_result, for one) report an opaque 500 — "Not an object:
-            // DString(\"err\")" — instead of this message.
-            let mut result_obj = DataObject::new();
-            result_obj.put_object("a", err_obj);
-            result_obj
-        }
-    }
+    })
 }
 
 pub fn play(nn_path: String) -> String {
@@ -88,7 +49,13 @@ pub fn play(nn_path: String) -> String {
       let chunkf = to_path(&storage, time);
       if chunkf.exists() {
         let s = fs::canonicalize(chunkf).unwrap().into_os_string().into_string().unwrap();
-        let s = "file ".to_string()+&s+"\n";
+        // the concat list treats \ as an escape, so a Windows path came out as
+        // "\?C:Users..." and no clip was made: drop canonicalize's \\?\ prefix,
+        // use forward slashes and quote it
+        let s = if cfg!(windows) {
+          let p = s.trim_start_matches(r"\\?\").replace('\\', "/").replace('\'', "'\\''");
+          "file '".to_string()+&p+"'\n"
+        } else { "file ".to_string()+&s+"\n" };
         let _x = f.write(&s.as_bytes()).unwrap();
         b = true;
       }
