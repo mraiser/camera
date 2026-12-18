@@ -211,6 +211,19 @@ function adjustSizes(){
   if (wrap) wrap.style.setProperty('--cam-ratio', (resw / resh).toFixed(4));
   // C4: the tabs always show; the DVR tab itself says when DVR is off
   $(ME).find('.dvr-navbar').css('display', 'block');
+  // the Camera page also leaves room for the open tab's content (the DVR
+  // pickers, the Events strip) so it starts inside the window (rollout
+  // audit 2026-12-18, Camera #8). For one tab at one tile width and window
+  // height it only grows: a smaller picture can rewrap the pickers, and
+  // that must not loop.
+  if (wrap) {
+    var tab = $(ME).find('.tab-content.selected')[0];
+    var below = tab ? Math.ceil(tab.getBoundingClientRect().height) : 0;
+    var key = (tab ? $(tab).data('id') || tab.className : '') + '|' + ME.clientWidth + '|' + window.innerHeight;
+    if (key == me.belowKey && below < me.below) below = me.below;
+    me.belowKey = key;
+    if (below != me.below) { me.below = below; wrap.style.setProperty('--cam-below', below + 'px'); }
+  }
 }
 
 function updateSlide(){
