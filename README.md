@@ -93,8 +93,8 @@ toggle switch to show the Camera app, select it, then click **ACTIVATE**.
 
 ## Alerts
 
-On a Newbound with Alerts (mraiser/newbound#76), Settings → Alerts has two
-Camera switches, both **off** until you turn them on:
+On a Newbound with Alerts (mraiser/newbound#76), **Alert settings**, under
+the bell, has two Camera switches, both **off** until you turn them on:
 
 - **Motion seen**: a pop-up (or system notification) when motion detection
   starts an event; at most one a minute.
