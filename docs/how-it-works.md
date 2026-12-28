@@ -245,5 +245,5 @@ Setup for every check unless it says otherwise: one Newbound instance A with Cam
 | `CAM-30` | Open **Events**; click an event | Thumbnails with date and time; the clip plays from 2 s before to 2 s after | *none* |
 | `CAM-31` | Open **Events** with motion off; then on with no events | "Motion detection is off. Turn it on in ⚙ Settings."; then "No motion events yet." | *none* |
 | `CAM-32` | On B, open A in Peers → **Dashboard** → ⋮ → **Add Control** → **Camera/DVR** | A's camera with all three tabs and **Settings** | *none* |
-| `CAM-33` | Turn on both switches in Settings → Alerts; cause motion twice in 30 s; unplug the camera | One **Motion seen** alert; one **Camera went offline** alert | *none* |
+| `CAM-33` | Turn on both switches in **Alert settings** (under the bell); cause motion twice in 30 s; unplug the camera | One **Motion seen** alert; one **Camera went offline** alert | *none* |
 | `CAM-34` | Open **Settings** on a Pi with a CSI camera, on a Mac, and on Windows | "Raspberry Pi - <sensor>"; the Mac's cameras without screens; the PC's cameras | *none* |

@@ -1,0 +1,16 @@
+{
+ "moons": [
+  {
+   "moon": "camera.rec",
+   "name": "Camera",
+   "what": "A red dot while its camera records.",
+   "cmd": "moon",
+   "scope": "peer",
+   "color": "moon-camera",
+   "icon": [
+    "M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4Z",
+    "M15.5 13.5a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"
+   ]
+  }
+ ]
+}

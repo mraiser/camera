@@ -78,7 +78,7 @@ The tile works like the Camera page, with the same tabs and the same **Settings*
 
 ### Get an alert
 
-Settings → Alerts has two switches for Camera, both off until you turn them on:
+Open the bell, then ⚙ **Alert settings**. It has two switches for Camera, both off until you turn them on:
 
 - **Motion seen**: when motion detection starts an event. At most one alert a minute.
 - **Camera went offline**: once each time a camera that was sending video stops.
@@ -134,7 +134,7 @@ Motion events
 Everywhere else
 
 - `CAM-32` The **Peers** dashboard can show a **Camera/DVR** tile for another device's camera (⋮ → **Add Control** → **Camera/DVR**), with the same tabs and **Settings**.
-- `CAM-33` Settings → Alerts has two switches for Camera, both off by default: **Motion seen**, at most one a minute, and **Camera went offline**, once each time the camera stops.
+- `CAM-33` **Alert settings**, under the bell, has two switches for Camera, both off by default: **Motion seen**, at most one a minute, and **Camera went offline**, once each time the camera stops.
 - `CAM-34` Camera finds Raspberry Pi ribbon-cable cameras (listed as "Raspberry Pi - " and the sensor name) and USB cameras on Linux, cameras on a Mac (not its screens), and cameras on Windows.
 
 ## Your data
