@@ -3,17 +3,40 @@
  "apps": {
   "camera": {
    "root": "camera.camera",
-   "follow": ["camera.dvr", "camera.live", "camera.dvr_settings", "camera.camera_settings"],
+   "follow": [
+    "camera.dvr",
+    "camera.live",
+    "camera.dvr_settings",
+    "camera.camera_settings"
+   ],
    "guide": "docs/guide.md",
    "how": "docs/how-it-works.md",
-   "libs": ["camera"],
-   "crates": {"camera": "camera"},
+   "libs": [
+    "camera"
+   ],
+   "crates": {
+    "camera": "camera"
+   },
    "safe_args": {
     "camera.camera.status": {},
     "camera.camera.available": {},
-    "camera.camera.events_page": {"since": "0", "limit": "10"},
+    "camera.camera.events_page": {
+     "since": "0",
+     "limit": "10"
+    },
     "camera.camera.events": {},
     "camera.camera.moon": {}
+   },
+   "manual": {
+    "CAM-04": "live video more than 5 s behind: needs a slow network; by hand",
+    "CAM-05": "the live stream ending and reconnecting: by hand (save the settings while watching), or with a camera unplugged",
+    "CAM-06": "the camera closing 5 s after the last viewer leaves: server side; by hand on real hardware",
+    "CAM-10": "an unreachable peer's camera and the backoff: by hand (pull a peer's plug while its tile shows)",
+    "CAM-11": "a camera unplugged and plugged back in: real hardware only",
+    "CAM-12": "ffmpeg missing on a Mac or Windows PC, or a Mac refusing the camera: by hand on that OS",
+    "CAM-24": "deleting recordings older than 2 days: server side (remove_old); by hand",
+    "CAM-33": "the Motion seen and Camera went offline alerts: core's Alert settings, tested in core; the events by hand",
+    "CAM-34": "finding Pi, USB, Mac and Windows cameras: real hardware on each; the suite runs the Pi path with a test camera"
    }
   }
  }

@@ -183,6 +183,7 @@ function stopClip(){
   playV.removeAttribute('src');
   playV.load();
   playEl.hidden = true;
+  root.classList.remove('cam-playing');
   ME.querySelectorAll('.cam-card.on').forEach(function(c){ c.classList.remove('on'); });
 }
 
@@ -354,7 +355,7 @@ function play(start, stop, words){
   stopClip();
   playV.src = me.prefix + 'camera/play/' + start + '_' + stop + '.mp4';
   // the picture shown now stays until the clip can play
-  playV.onloadedmetadata = function(){ playEl.hidden = false; snapEl.hidden = true; adjustSizes(); };
+  playV.onloadedmetadata = function(){ playEl.hidden = false; snapEl.hidden = true; root.classList.add('cam-playing'); adjustSizes(); };
   playV.play().catch(function(){});
   setShown(words || ('Recorded · ' + moment(start)));
 }

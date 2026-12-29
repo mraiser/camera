@@ -1,6 +1,6 @@
 {
  "source": "origin/master (8c0b561a6b)",
- "taken": "2026-12-29 19:51:26",
+ "taken": "2026-12-29 20:22:18",
  "tasks": {
   "dvr": "pass",
   "events": "pass",
@@ -54,9 +54,9 @@
    "app.theme()",
    "security.current_user()",
    "app.read(id=controls,lib=dev)",
-   "app.read(id=tasklists,lib=runtime)",
    "app.read(id=<record id>,lib=dev)",
    "dev.list_plugins(@via=exec)",
+   "app.read(id=tasklists,lib=runtime)",
    "app.sub:ALERT()",
    "app.sub:ALERTS_CHANGED()",
    "app.kinds(@via=exec)",
@@ -123,10 +123,10 @@
    "app.theme()",
    "security.current_user()",
    "app.read(id=controls,lib=dev)",
-   "app.read(id=tasklists,lib=runtime)",
    "app.read(id=<record id>,lib=dev)",
-   "app.newlib(lib=runtime,readers=[list],writers=[list])",
    "dev.list_plugins(@via=exec)",
+   "app.read(id=tasklists,lib=runtime)",
+   "app.newlib(lib=runtime,readers=[list],writers=[list])",
    "app.sub:ALERT()",
    "app.sub:ALERTS_CHANGED()",
    "app.kinds(@via=exec)",
@@ -207,9 +207,9 @@
    "app.theme()",
    "security.current_user()",
    "app.read(id=controls,lib=dev)",
-   "app.read(id=tasklists,lib=runtime)",
    "app.read(id=<record id>,lib=dev)",
    "dev.list_plugins(@via=exec)",
+   "app.read(id=tasklists,lib=runtime)",
    "app.sub:ALERT()",
    "app.sub:ALERTS_CHANGED()",
    "app.kinds(@via=exec)",
@@ -677,10 +677,6 @@
    "link “Help”",
    "button “Alerts”",
    "button “You: Test Admin”",
-   "region “Alerts”",
-   "status “Get alerts for calls and messages? Newbound can ring you even when it’s behind other windows.”",
-   "button “Not now”",
-   "button “Turn on”",
    "heading “On this device”",
    "switch “Show inactive”",
    "switch “Show available”",
@@ -732,6 +728,6 @@
    ]
   }
  },
- "note": "built from the before side of check-20261229-194121 (core master + Camera origin/main), as kitmove.py snapshot would",
+ "note": "built from the before side of check-20261229-201201 (core master + Camera origin/main), as kitmove.py snapshot would",
  "app_source": "camera-kitmove-move origin/main (ff753517ea)"
 }

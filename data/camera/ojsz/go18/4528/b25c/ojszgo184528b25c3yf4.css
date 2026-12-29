@@ -28,6 +28,10 @@
 .cam-bar-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cam-rec { display: inline-flex; align-items: center; gap: var(--space-4); }
 
+/* a clip plays with the browser's own controls along the bottom: Full
+   screen's plate moves up, clear of them */
+.cam-dvr.cam-playing .live-plate { bottom: calc(var(--space-32) + var(--space-24)); }
+
 .cam-panel { margin-top: var(--space-16); }
 .cam-dvr.cam-tile .cam-panel { margin: var(--space-12); }
 .cam-msg:empty { display: none; }

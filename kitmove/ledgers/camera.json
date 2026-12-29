@@ -20,8 +20,11 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live",
+     "browser: camera.mjs › phone"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -43,8 +46,11 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live",
+     "browser: camera.mjs › tile"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -66,8 +72,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -83,9 +91,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "live video more than 5 s behind: needs a slow network; by hand"
    },
    "code": [
     "camera.live timer setInterval 2000 in loop"
@@ -99,9 +108,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "the live stream ending and reconnecting: by hand (save the settings while watching), or with a camera unplugged"
    },
    "code": [
     "camera.live handler error (sb)",
@@ -117,9 +127,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "the camera closing 5 s after the last viewer leaves: server side; by hand on real hardware"
    },
    "code": [],
    "parity": []
@@ -131,8 +142,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -154,8 +167,11 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › no-camera",
+     "browser: camera.mjs › phone-nocam"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -173,8 +189,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › no-device"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -191,9 +209,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "an unreachable peer's camera and the backoff: by hand (pull a peer's plug while its tile shows)"
    },
    "code": [
     "camera.live command peer.peers()",
@@ -209,9 +228,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "a camera unplugged and plugged back in: real hardware only"
    },
    "code": [
     "camera.live handler error .live-img",
@@ -226,9 +246,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "ffmpeg missing on a Mac or Windows PC, or a Mac refusing the camera: by hand on that OS"
    },
    "code": [
     "camera.live dynamic_call json(me.prefix+'camera/available', ...)"
@@ -242,8 +263,14 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings",
+     "browser: camera.mjs › keyboard",
+     "browser: camera.mjs › phone",
+     "browser: camera.mjs › save",
+     "browser: camera.mjs › tile"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -272,8 +299,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -292,8 +321,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -308,8 +339,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -326,8 +359,11 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings",
+     "browser: camera.mjs › save"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -343,8 +379,11 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings-motion",
+     "browser: camera.mjs › save"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -361,8 +400,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -377,8 +418,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings-motion"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -396,8 +439,12 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings",
+     "browser: camera.mjs › save-error",
+     "browser: camera.mjs › save"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -412,8 +459,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › no-camera"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -429,8 +478,11 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › save",
+     "browser: camera.mjs › dvr"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -446,9 +498,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "deleting recordings older than 2 days: server side (remove_old); by hand"
    },
    "code": [],
    "parity": []
@@ -460,8 +513,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr-off"
+    ],
     "note": "*none*"
    },
    "code": [],
@@ -474,8 +529,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -495,8 +552,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -517,8 +576,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -537,8 +598,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › events"
+    ],
     "note": "*none*"
    },
    "code": [],
@@ -551,8 +614,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › events"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -570,8 +635,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr-off"
+    ],
     "note": "*none*"
    },
    "code": [],
@@ -584,8 +651,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
-    "refs": [],
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › tile"
+    ],
     "note": "*none*"
    },
    "code": [
@@ -617,9 +686,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "the Motion seen and Camera went offline alerts: core's Alert settings, tested in core; the events by hand"
    },
    "code": [],
    "parity": []
@@ -631,9 +701,10 @@
     "docs"
    ],
    "test": {
-    "status": "needs",
+    "status": "manual",
     "refs": [],
-    "note": "*none*"
+    "note": "*none*",
+    "why": "finding Pi, USB, Mac and Windows cameras: real hardware on each; the suite runs the Pi path with a test camera"
    },
    "code": [],
    "parity": []
