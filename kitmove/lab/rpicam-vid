@@ -1,0 +1,33 @@
+#!/bin/sh
+# Test-only stand-in for a Raspberry Pi camera, for the kit-move suite (see
+# ../README.md). Never installed: the suite puts this folder first on PATH for
+# its sandboxes only. A sandbox whose config.properties says
+# kitmove_camera=none has no camera. Otherwise --list-cameras prints one
+# camera the way rpicam-vid does, and a capture streams ffmpeg's moving test
+# picture (testsrc2) as H.264, in real time.
+if grep -qs '^kitmove_camera=none' ./config.properties; then
+  echo "No cameras available!" >&2; exit 1
+fi
+for a in "$@"; do
+  if [ "$a" = "--list-cameras" ]; then
+    cat <<'LIST'
+Available cameras
+-----------------
+0 : testcam [1280x720] (/base/kitmove/lab)
+    Modes: 'YUV420' : 640x480 [30.00 fps]
+                      1280x720 [30.00 fps]
+LIST
+    exit 0
+  fi
+done
+W=1280; H=720; F=30; prev=""
+for a in "$@"; do
+  case "$prev" in
+    --width) W="$a";;
+    --height) H="$a";;
+    --framerate) F="$a";;
+  esac
+  prev="$a"
+done
+G=$((F*2))
+exec ffmpeg -hide_banner -loglevel error -re -f lavfi -i "testsrc2=size=${W}x${H}:rate=${F}" -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p -x264-params "keyint=${G}:min-keyint=${G}:scenecut=0" -f h264 -

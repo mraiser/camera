@@ -1,0 +1,1304 @@
+{
+ "root": "camera.camera",
+ "controls": [
+  {
+   "lib": "camera",
+   "ctl": "camera",
+   "id": "iljipm18439e7022bl69",
+   "kit": false,
+   "shared": false,
+   "found": true,
+   "loaded_by": []
+  },
+  {
+   "lib": "camera",
+   "ctl": "dvr",
+   "id": "ojszgo184528b25c3yf4",
+   "kit": false,
+   "shared": false,
+   "found": true,
+   "loaded_by": [
+    "(loaded by a computed name)",
+    "camera.camera"
+   ]
+  },
+  {
+   "lib": "camera",
+   "ctl": "live",
+   "id": "twupjw18452a5ad95s2e7",
+   "kit": false,
+   "shared": false,
+   "found": true,
+   "loaded_by": [
+    "(loaded by a computed name)",
+    "camera.dvr"
+   ]
+  },
+  {
+   "lib": "camera",
+   "ctl": "dvr_settings",
+   "id": "rouoou18458b6684eq139",
+   "kit": false,
+   "shared": false,
+   "found": true,
+   "loaded_by": [
+    "(loaded by a computed name)",
+    "camera.live"
+   ]
+  },
+  {
+   "lib": "camera",
+   "ctl": "camera_settings",
+   "id": "xgwtoy18448c47c49g718",
+   "kit": false,
+   "shared": false,
+   "found": true,
+   "loaded_by": [
+    "(loaded by a computed name)",
+    "camera.dvr_settings"
+   ]
+  },
+  {
+   "lib": "app",
+   "ctl": "ui",
+   "id": null,
+   "kit": true,
+   "shared": false,
+   "found": true,
+   "loaded_by": [
+    "camera.camera",
+    "camera.dvr"
+   ]
+  },
+  {
+   "lib": "app",
+   "ctl": "header",
+   "id": null,
+   "kit": true,
+   "shared": false,
+   "found": true,
+   "loaded_by": [
+    "camera.camera"
+   ]
+  }
+ ],
+ "items": {
+  "camera.camera link ../peer/index.html": {
+   "kind": "link",
+   "key": "../peer/index.html",
+   "where": "camera.camera",
+   "line": 19,
+   "file": "js",
+   "near": "tooOld",
+   "shared": false
+  },
+  "camera.camera link ../app/index.html": {
+   "kind": "link",
+   "key": "../app/index.html",
+   "where": "camera.camera",
+   "line": 19,
+   "file": "js",
+   "near": "tooOld",
+   "shared": false
+  },
+  "camera.camera handler nb-header-tab .cam-hdr": {
+   "kind": "handler",
+   "key": "nb-header-tab .cam-hdr",
+   "where": "camera.camera",
+   "line": 55,
+   "file": "js",
+   "near": "show",
+   "event": "nb-header-tab",
+   "target": ".cam-hdr",
+   "shared": false
+  },
+  "camera.camera handler nb-header-settings .cam-hdr": {
+   "kind": "handler",
+   "key": "nb-header-settings .cam-hdr",
+   "where": "camera.camera",
+   "line": 56,
+   "file": "js",
+   "near": "show",
+   "event": "nb-header-settings",
+   "target": ".cam-hdr",
+   "shared": false
+  },
+  "camera.camera handler click (ME)": {
+   "kind": "handler",
+   "key": "click (ME)",
+   "where": "camera.camera",
+   "line": 75,
+   "file": "js",
+   "near": "openHelp",
+   "event": "click",
+   "target": "(ME)",
+   "shared": false
+  },
+  "camera.camera timer setTimeout 8000 in ready": {
+   "kind": "timer",
+   "key": "setTimeout 8000 in ready",
+   "where": "camera.camera",
+   "line": 24,
+   "file": "js",
+   "near": "ready",
+   "delay": "8000",
+   "shared": false
+  },
+  "camera.camera route #hash": {
+   "kind": "route",
+   "key": "#hash",
+   "where": "camera.camera",
+   "line": 46,
+   "file": "js",
+   "near": "show",
+   "shared": false,
+   "count": 3,
+   "lines": [
+    46,
+    69,
+    73
+   ]
+  },
+  "camera.camera kit_api ui.drawer": {
+   "kind": "kit_api",
+   "key": "ui.drawer",
+   "where": "camera.camera",
+   "line": 67,
+   "file": "js",
+   "near": "openHelp",
+   "shared": false
+  },
+  "camera.camera kit_api ui.route": {
+   "kind": "kit_api",
+   "key": "ui.route",
+   "where": "camera.camera",
+   "line": 84,
+   "file": "js",
+   "near": "openHelp",
+   "shared": false
+  },
+  "camera.dvr dynamic_call json(me.prefix+'camera/status', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/status', ...)",
+   "where": "camera.dvr",
+   "line": 83,
+   "file": "js",
+   "near": "build",
+   "via": "json",
+   "shared": false,
+   "count": 3,
+   "lines": [
+    83,
+    99,
+    167
+   ]
+  },
+  "camera.dvr dynamic_call json(me.prefix+'camera/events_page', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/events_page', ...)",
+   "where": "camera.dvr",
+   "line": 429,
+   "file": "js",
+   "near": "renderEvents",
+   "via": "json",
+   "shared": false
+  },
+  "camera.dvr dynamic_call json(me.prefix+'camera/events', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/events', ...)",
+   "where": "camera.dvr",
+   "line": 431,
+   "file": "js",
+   "near": "renderEvents",
+   "via": "json",
+   "shared": false
+  },
+  "camera.dvr link ../peer/remote/": {
+   "kind": "link",
+   "key": "../peer/remote/",
+   "where": "camera.dvr",
+   "line": 55,
+   "file": "js",
+   "near": "uiReady",
+   "shared": false
+  },
+  "camera.dvr link ../app/asset/camera/no_signal.jpg": {
+   "kind": "link",
+   "key": "../app/asset/camera/no_signal.jpg",
+   "where": "camera.dvr",
+   "line": 316,
+   "file": "js",
+   "near": "buildThumbs",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    316,
+    348
+   ]
+  },
+  "camera.dvr link ../app/asset/app/icons/ui/dark/settings.svg": {
+   "kind": "link",
+   "key": "../app/asset/app/icons/ui/dark/settings.svg",
+   "where": "camera.dvr",
+   "line": 7,
+   "file": "html",
+   "shared": false
+  },
+  "camera.dvr link ../app/asset/app/icons/ui/dark/download.svg": {
+   "kind": "link",
+   "key": "../app/asset/app/icons/ui/dark/download.svg",
+   "where": "camera.dvr",
+   "line": 28,
+   "file": "html",
+   "shared": false
+  },
+  "camera.dvr link ../app/asset/app/icons/ui/dark/play.svg": {
+   "kind": "link",
+   "key": "../app/asset/app/icons/ui/dark/play.svg",
+   "where": "camera.dvr",
+   "line": 29,
+   "file": "html",
+   "shared": false
+  },
+  "camera.dvr handler click (b)": {
+   "kind": "handler",
+   "key": "click (b)",
+   "where": "camera.dvr",
+   "line": 69,
+   "file": "js",
+   "near": "tabKeys",
+   "event": "click",
+   "target": "(b)",
+   "shared": false
+  },
+  "camera.dvr handler keydown (b)": {
+   "kind": "handler",
+   "key": "keydown (b)",
+   "where": "camera.dvr",
+   "line": 70,
+   "file": "js",
+   "near": "tabKeys",
+   "event": "keydown",
+   "target": "(b)",
+   "shared": false
+  },
+  "camera.dvr handler click .cam-gear": {
+   "kind": "handler",
+   "key": "click .cam-gear",
+   "where": "camera.dvr",
+   "line": 79,
+   "file": "js",
+   "near": "tabKeys",
+   "event": "click",
+   "target": ".cam-gear",
+   "shared": false
+  },
+  "camera.dvr handler click .cam-tab": {
+   "kind": "handler",
+   "key": "click .cam-tab",
+   "where": "camera.dvr",
+   "line": 205,
+   "file": "js",
+   "near": "say",
+   "event": "click",
+   "target": ".cam-tab",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    205,
+    323
+   ]
+  },
+  "camera.dvr handler change (s)": {
+   "kind": "handler",
+   "key": "change (s)",
+   "where": "camera.dvr",
+   "line": 285,
+   "file": "js",
+   "near": "pickedTime",
+   "event": "change",
+   "target": "(s)",
+   "shared": false
+  },
+  "camera.dvr handler input .cam-len-r": {
+   "kind": "handler",
+   "key": "input .cam-len-r",
+   "where": "camera.dvr",
+   "line": 294,
+   "file": "js",
+   "near": "parseLen",
+   "event": "input",
+   "target": ".cam-len-r",
+   "shared": false
+  },
+  "camera.dvr handler change .cam-len-r": {
+   "kind": "handler",
+   "key": "change .cam-len-r",
+   "where": "camera.dvr",
+   "line": 295,
+   "file": "js",
+   "near": "parseLen",
+   "event": "change",
+   "target": ".cam-len-r",
+   "shared": false
+  },
+  "camera.dvr handler error .cam-snap-i": {
+   "kind": "handler",
+   "key": "error .cam-snap-i",
+   "where": "camera.dvr",
+   "line": 348,
+   "file": "js",
+   "near": "loadSnap",
+   "event": "error",
+   "target": ".cam-snap-i",
+   "shared": false
+  },
+  "camera.dvr handler click .cam-playb": {
+   "kind": "handler",
+   "key": "click .cam-playb",
+   "where": "camera.dvr",
+   "line": 361,
+   "file": "js",
+   "near": "play",
+   "event": "click",
+   "target": ".cam-playb",
+   "shared": false
+  },
+  "camera.dvr handler click .cam-card.on": {
+   "kind": "handler",
+   "key": "click .cam-card.on",
+   "where": "camera.dvr",
+   "line": 417,
+   "file": "js",
+   "near": "renderEvents",
+   "event": "click",
+   "target": ".cam-card.on",
+   "shared": false
+  },
+  "camera.dvr handler resize (window)": {
+   "kind": "handler",
+   "key": "resize (window)",
+   "where": "camera.dvr",
+   "line": 459,
+   "file": "js",
+   "near": "adjustSizes",
+   "event": "resize",
+   "target": "(window)",
+   "shared": false
+  },
+  "camera.dvr handler error (.onerror)": {
+   "kind": "handler",
+   "key": "error (.onerror)",
+   "where": "camera.dvr",
+   "line": 316,
+   "file": "js",
+   "near": "buildThumbs",
+   "event": "error",
+   "target": "(property)",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    316,
+    316
+   ]
+  },
+  "camera.dvr shortcut ArrowRight": {
+   "kind": "shortcut",
+   "key": "ArrowRight",
+   "where": "camera.dvr",
+   "line": 71,
+   "file": "js",
+   "near": "tabKeys",
+   "keyname": "ArrowRight",
+   "shared": false
+  },
+  "camera.dvr shortcut ArrowLeft": {
+   "kind": "shortcut",
+   "key": "ArrowLeft",
+   "where": "camera.dvr",
+   "line": 71,
+   "file": "js",
+   "near": "tabKeys",
+   "keyname": "ArrowLeft",
+   "shared": false
+  },
+  "camera.dvr shortcut Home": {
+   "kind": "shortcut",
+   "key": "Home",
+   "where": "camera.dvr",
+   "line": 71,
+   "file": "js",
+   "near": "tabKeys",
+   "keyname": "Home",
+   "shared": false
+  },
+  "camera.dvr shortcut End": {
+   "kind": "shortcut",
+   "key": "End",
+   "where": "camera.dvr",
+   "line": 71,
+   "file": "js",
+   "near": "tabKeys",
+   "keyname": "End",
+   "shared": false
+  },
+  "camera.dvr timer setInterval 15000 in build": {
+   "kind": "timer",
+   "key": "setInterval 15000 in build",
+   "where": "camera.dvr",
+   "line": 96,
+   "file": "js",
+   "near": "build",
+   "delay": "15000",
+   "shared": false
+  },
+  "camera.dvr element button.cam-tab “Live”": {
+   "kind": "element",
+   "key": "button.cam-tab “Live”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 4,
+   "tag": "button",
+   "elid": "",
+   "class": "cam-tab",
+   "role": "tab",
+   "name": "Live",
+   "has_name": true,
+   "handlers": [
+    "click .cam-tab",
+    "click .cam-tab"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.dvr element button.cam-tab “DVR”": {
+   "kind": "element",
+   "key": "button.cam-tab “DVR”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 5,
+   "tag": "button",
+   "elid": "",
+   "class": "cam-tab",
+   "role": "tab",
+   "name": "DVR",
+   "has_name": true,
+   "handlers": [
+    "click .cam-tab",
+    "click .cam-tab"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.dvr element button.cam-tab “Events”": {
+   "kind": "element",
+   "key": "button.cam-tab “Events”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 6,
+   "tag": "button",
+   "elid": "",
+   "class": "cam-tab",
+   "role": "tab",
+   "name": "Events",
+   "has_name": true,
+   "handlers": [
+    "click .cam-tab",
+    "click .cam-tab"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.dvr element button.nb-ib “Settings”": {
+   "kind": "element",
+   "key": "button.nb-ib “Settings”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 7,
+   "tag": "button",
+   "elid": "",
+   "class": "nb-ib cam-gear",
+   "role": "",
+   "name": "Settings",
+   "has_name": true,
+   "handlers": [
+    "click .cam-gear"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.dvr element select.nb-input": {
+   "kind": "element",
+   "key": "select.nb-input",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 19,
+   "tag": "select",
+   "elid": "",
+   "class": "nb-input cam-day-s",
+   "role": "",
+   "name": "",
+   "has_name": false,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.dvr element select.nb-input “Hour”": {
+   "kind": "element",
+   "key": "select.nb-input “Hour”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 21,
+   "tag": "select",
+   "elid": "",
+   "class": "nb-input cam-h",
+   "role": "",
+   "name": "Hour",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.dvr element select.nb-input “Minute”": {
+   "kind": "element",
+   "key": "select.nb-input “Minute”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 21,
+   "tag": "select",
+   "elid": "",
+   "class": "nb-input cam-m",
+   "role": "",
+   "name": "Minute",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.dvr element select.nb-input “Second”": {
+   "kind": "element",
+   "key": "select.nb-input “Second”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 21,
+   "tag": "select",
+   "elid": "",
+   "class": "nb-input cam-s",
+   "role": "",
+   "name": "Second",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.dvr element input.cam-range “Length”": {
+   "kind": "element",
+   "key": "input.cam-range “Length”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 25,
+   "tag": "input",
+   "elid": "",
+   "class": "cam-range cam-len-r",
+   "role": "",
+   "name": "Length",
+   "has_name": true,
+   "handlers": [
+    "input .cam-len-r",
+    "change .cam-len-r"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.dvr element a.nb-btn “Download clip”": {
+   "kind": "element",
+   "key": "a.nb-btn “Download clip”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 28,
+   "tag": "a",
+   "elid": "",
+   "class": "nb-btn secondary cam-dl",
+   "role": "",
+   "name": "Download clip",
+   "has_name": true,
+   "handlers": [],
+   "status": "no handler found",
+   "shared": false
+  },
+  "camera.dvr element button.nb-btn “Play clip”": {
+   "kind": "element",
+   "key": "button.nb-btn “Play clip”",
+   "where": "camera.dvr",
+   "file": "html",
+   "line": 29,
+   "tag": "button",
+   "elid": "",
+   "class": "nb-btn main cam-playb",
+   "role": "",
+   "name": "Play clip",
+   "has_name": true,
+   "handlers": [
+    "click .cam-playb"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.live command peer.peers()": {
+   "kind": "command",
+   "key": "peer.peers",
+   "where": "camera.live",
+   "line": 103,
+   "file": "js",
+   "near": "peerName",
+   "lib": "peer",
+   "cmd": "peers",
+   "via": "json",
+   "sent_params": [],
+   "shared": false,
+   "resolved": true,
+   "ctl": "peer",
+   "declared_params": [],
+   "groups": "",
+   "returntype": "JSONArray"
+  },
+  "camera.live dynamic_call json(me.prefix+'camera/available', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/available', ...)",
+   "where": "camera.live",
+   "line": 34,
+   "file": "js",
+   "near": "checkAvailable",
+   "via": "json",
+   "shared": false
+  },
+  "camera.live dynamic_call json(me.prefix+'camera/status', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/status', ...)",
+   "where": "camera.live",
+   "line": 50,
+   "file": "js",
+   "near": "waitStatus",
+   "via": "json",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    50,
+    326
+   ]
+  },
+  "camera.live link ../peer/remote/": {
+   "kind": "link",
+   "key": "../peer/remote/",
+   "where": "camera.live",
+   "line": 20,
+   "file": "js",
+   "near": "ready",
+   "shared": false
+  },
+  "camera.live link ../app/asset/camera/no_signal.jpg": {
+   "kind": "link",
+   "key": "../app/asset/camera/no_signal.jpg",
+   "where": "camera.live",
+   "line": 298,
+   "file": "js",
+   "near": "next",
+   "shared": false
+  },
+  "camera.live link ../app/asset/app/icons/ui/dark/expand.svg": {
+   "kind": "link",
+   "key": "../app/asset/app/icons/ui/dark/expand.svg",
+   "where": "camera.live",
+   "line": 11,
+   "file": "html",
+   "shared": false
+  },
+  "camera.live link ../app/asset/app/icons/ui/dark/collapse.svg": {
+   "kind": "link",
+   "key": "../app/asset/app/icons/ui/dark/collapse.svg",
+   "where": "camera.live",
+   "line": 12,
+   "file": "html",
+   "shared": false
+  },
+  "camera.live handler click .live-set": {
+   "kind": "handler",
+   "key": "click .live-set",
+   "where": "camera.live",
+   "line": 79,
+   "file": "js",
+   "near": "say",
+   "event": "click",
+   "target": ".live-set",
+   "shared": false
+  },
+  "camera.live handler sourceopen (ms)": {
+   "kind": "handler",
+   "key": "sourceopen (ms)",
+   "where": "camera.live",
+   "line": 204,
+   "file": "js",
+   "near": "pump",
+   "event": "sourceopen",
+   "target": "(ms)",
+   "shared": false
+  },
+  "camera.live handler updateend (sb)": {
+   "kind": "handler",
+   "key": "updateend (sb)",
+   "where": "camera.live",
+   "line": 216,
+   "file": "js",
+   "near": "loop",
+   "event": "updateend",
+   "target": "(sb)",
+   "shared": false
+  },
+  "camera.live handler error (sb)": {
+   "kind": "handler",
+   "key": "error (sb)",
+   "where": "camera.live",
+   "line": 217,
+   "file": "js",
+   "near": "loop",
+   "event": "error",
+   "target": "(sb)",
+   "shared": false
+  },
+  "camera.live handler error (video)": {
+   "kind": "handler",
+   "key": "error (video)",
+   "where": "camera.live",
+   "line": 228,
+   "file": "js",
+   "near": "loop",
+   "event": "error",
+   "target": "(video)",
+   "shared": false
+  },
+  "camera.live handler load .live-img": {
+   "kind": "handler",
+   "key": "load .live-img",
+   "where": "camera.live",
+   "line": 292,
+   "file": "js",
+   "near": "next",
+   "event": "load",
+   "target": ".live-img",
+   "shared": false
+  },
+  "camera.live handler error .live-img": {
+   "kind": "handler",
+   "key": "error .live-img",
+   "where": "camera.live",
+   "line": 297,
+   "file": "js",
+   "near": "next",
+   "event": "error",
+   "target": ".live-img",
+   "shared": false
+  },
+  "camera.live handler fullscreenchange (document)": {
+   "kind": "handler",
+   "key": "fullscreenchange (document)",
+   "where": "camera.live",
+   "line": 365,
+   "file": "js",
+   "near": "fsSync",
+   "event": "fullscreenchange",
+   "target": "(document)",
+   "shared": false
+  },
+  "camera.live handler webkitfullscreenchange (document)": {
+   "kind": "handler",
+   "key": "webkitfullscreenchange (document)",
+   "where": "camera.live",
+   "line": 366,
+   "file": "js",
+   "near": "fsSync",
+   "event": "webkitfullscreenchange",
+   "target": "(document)",
+   "shared": false
+  },
+  "camera.live handler click .live-fs": {
+   "kind": "handler",
+   "key": "click .live-fs",
+   "where": "camera.live",
+   "line": 368,
+   "file": "js",
+   "near": "fsSync",
+   "event": "click",
+   "target": ".live-fs",
+   "shared": false
+  },
+  "camera.live handler click .live-fsx": {
+   "kind": "handler",
+   "key": "click .live-fsx",
+   "where": "camera.live",
+   "line": 397,
+   "file": "js",
+   "near": "fsVideo",
+   "event": "click",
+   "target": ".live-fsx",
+   "shared": false
+  },
+  "camera.live timer setTimeout next in checkAvailable": {
+   "kind": "timer",
+   "key": "setTimeout next in checkAvailable",
+   "where": "camera.live",
+   "line": 44,
+   "file": "js",
+   "near": "checkAvailable",
+   "delay": "next",
+   "shared": false
+  },
+  "camera.live timer setTimeout 1000 in waitStatus": {
+   "kind": "timer",
+   "key": "setTimeout 1000 in waitStatus",
+   "where": "camera.live",
+   "line": 57,
+   "file": "js",
+   "near": "waitStatus",
+   "delay": "1000",
+   "shared": false
+  },
+  "camera.live timer setTimeout 2000 in fail": {
+   "kind": "timer",
+   "key": "setTimeout 2000 in fail",
+   "where": "camera.live",
+   "line": 186,
+   "file": "js",
+   "near": "fail",
+   "delay": "2000",
+   "shared": false
+  },
+  "camera.live timer setTimeout 12000 in loop": {
+   "kind": "timer",
+   "key": "setTimeout 12000 in loop",
+   "where": "camera.live",
+   "line": 240,
+   "file": "js",
+   "near": "loop",
+   "delay": "12000",
+   "shared": false
+  },
+  "camera.live timer setInterval 2000 in loop": {
+   "kind": "timer",
+   "key": "setInterval 2000 in loop",
+   "where": "camera.live",
+   "line": 246,
+   "file": "js",
+   "near": "loop",
+   "delay": "2000",
+   "shared": false
+  },
+  "camera.live timer setTimeout 500 in watchPause": {
+   "kind": "timer",
+   "key": "setTimeout 500 in watchPause",
+   "where": "camera.live",
+   "line": 265,
+   "file": "js",
+   "near": "watchPause",
+   "delay": "500",
+   "shared": false
+  },
+  "camera.live timer setTimeout 1000 in next": {
+   "kind": "timer",
+   "key": "setTimeout 1000 in next",
+   "where": "camera.live",
+   "line": 274,
+   "file": "js",
+   "near": "next",
+   "delay": "1000",
+   "shared": false
+  },
+  "camera.live timer setTimeout 2000 in next": {
+   "kind": "timer",
+   "key": "setTimeout 2000 in next",
+   "where": "camera.live",
+   "line": 295,
+   "file": "js",
+   "near": "next",
+   "delay": "2000",
+   "shared": false
+  },
+  "camera.live route #hash": {
+   "kind": "route",
+   "key": "#hash",
+   "where": "camera.live",
+   "line": 322,
+   "file": "js",
+   "near": "openSettings",
+   "shared": false
+  },
+  "camera.live kit_api ui.drawer": {
+   "kind": "kit_api",
+   "key": "ui.drawer",
+   "where": "camera.live",
+   "line": 312,
+   "file": "js",
+   "near": "openSettings",
+   "shared": false
+  },
+  "camera.live element button.nb-btn “Camera settings”": {
+   "kind": "element",
+   "key": "button.nb-btn “Camera settings”",
+   "where": "camera.live",
+   "file": "html",
+   "line": 8,
+   "tag": "button",
+   "elid": "",
+   "class": "nb-btn secondary live-set",
+   "role": "",
+   "name": "Camera settings",
+   "has_name": true,
+   "handlers": [
+    "click .live-set"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.live element button.nb-ib “Full screen”": {
+   "kind": "element",
+   "key": "button.nb-ib “Full screen”",
+   "where": "camera.live",
+   "file": "html",
+   "line": 11,
+   "tag": "button",
+   "elid": "",
+   "class": "nb-ib live-fs",
+   "role": "",
+   "name": "Full screen",
+   "has_name": true,
+   "handlers": [
+    "click .live-fs"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.live element button.nb-ib “Exit full screen”": {
+   "kind": "element",
+   "key": "button.nb-ib “Exit full screen”",
+   "where": "camera.live",
+   "file": "html",
+   "line": 12,
+   "tag": "button",
+   "elid": "",
+   "class": "nb-ib live-fsx",
+   "role": "",
+   "name": "Exit full screen",
+   "has_name": true,
+   "handlers": [
+    "click .live-fsx"
+   ],
+   "status": "handled",
+   "shared": false
+  },
+  "camera.dvr_settings command peer.peers()": {
+   "kind": "command",
+   "key": "peer.peers",
+   "where": "camera.dvr_settings",
+   "line": 78,
+   "file": "js",
+   "near": "peerName",
+   "lib": "peer",
+   "cmd": "peers",
+   "via": "json",
+   "sent_params": [],
+   "shared": false,
+   "resolved": true,
+   "ctl": "peer",
+   "declared_params": [],
+   "groups": "",
+   "returntype": "JSONArray"
+  },
+  "camera.dvr_settings dynamic_call json(me.prefix+'camera/settings', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/settings', ...)",
+   "where": "camera.dvr_settings",
+   "line": 59,
+   "file": "js",
+   "near": "ready",
+   "via": "json",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    59,
+    132
+   ]
+  },
+  "camera.dvr_settings link ../peer/remote/": {
+   "kind": "link",
+   "key": "../peer/remote/",
+   "where": "camera.dvr_settings",
+   "line": 15,
+   "file": "js",
+   "near": "ready",
+   "shared": false
+  },
+  "camera.dvr_settings handler input (s)": {
+   "kind": "handler",
+   "key": "input (s)",
+   "where": "camera.dvr_settings",
+   "line": 48,
+   "file": "js",
+   "near": "ready",
+   "event": "input",
+   "target": "(s)",
+   "shared": false
+  },
+  "camera.dvr_settings handler change (me.dvrBox)": {
+   "kind": "handler",
+   "key": "change (me.dvrBox)",
+   "where": "camera.dvr_settings",
+   "line": 55,
+   "file": "js",
+   "near": "ready",
+   "event": "change",
+   "target": "(me.dvrBox)",
+   "shared": false
+  },
+  "camera.dvr_settings handler change (me.motionBox)": {
+   "kind": "handler",
+   "key": "change (me.motionBox)",
+   "where": "camera.dvr_settings",
+   "line": 56,
+   "file": "js",
+   "near": "ready",
+   "event": "change",
+   "target": "(me.motionBox)",
+   "shared": false
+  },
+  "camera.dvr_settings kit_api ui.check": {
+   "kind": "kit_api",
+   "key": "ui.check",
+   "where": "camera.dvr_settings",
+   "line": 17,
+   "file": "js",
+   "near": "ready",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    17,
+    34
+   ]
+  },
+  "camera.dvr_settings kit_api ui.info": {
+   "kind": "kit_api",
+   "key": "ui.info",
+   "where": "camera.dvr_settings",
+   "line": 19,
+   "file": "js",
+   "near": "ready",
+   "shared": false,
+   "count": 4,
+   "lines": [
+    19,
+    36,
+    39,
+    40
+   ]
+  },
+  "camera.dvr_settings kit_api ui.field": {
+   "kind": "kit_api",
+   "key": "ui.field",
+   "where": "camera.dvr_settings",
+   "line": 22,
+   "file": "js",
+   "near": "ready",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    22,
+    27
+   ]
+  },
+  "camera.dvr_settings element input.cam-range": {
+   "kind": "element",
+   "key": "input.cam-range",
+   "where": "camera.dvr_settings",
+   "file": "html",
+   "line": 18,
+   "tag": "input",
+   "elid": "",
+   "class": "cam-range rvs-sense",
+   "role": "",
+   "name": "",
+   "has_name": false,
+   "handlers": [],
+   "status": "field",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    18,
+    22
+   ]
+  },
+  "camera.camera_settings command peer.peers()": {
+   "kind": "command",
+   "key": "peer.peers",
+   "where": "camera.camera_settings",
+   "line": 40,
+   "file": "js",
+   "near": "ready",
+   "lib": "peer",
+   "cmd": "peers",
+   "via": "json",
+   "sent_params": [],
+   "shared": false,
+   "resolved": true,
+   "ctl": "peer",
+   "declared_params": [],
+   "groups": "",
+   "returntype": "JSONArray"
+  },
+  "camera.camera_settings dynamic_call json(me.prefix+'camera/available', ...)": {
+   "kind": "dynamic_call",
+   "key": "json(me.prefix+'camera/available', ...)",
+   "where": "camera.camera_settings",
+   "line": 18,
+   "file": "js",
+   "near": "ready",
+   "via": "json",
+   "shared": false
+  },
+  "camera.camera_settings link ../peer/remote/": {
+   "kind": "link",
+   "key": "../peer/remote/",
+   "where": "camera.camera_settings",
+   "line": 10,
+   "file": "js",
+   "near": "ready",
+   "shared": false
+  },
+  "camera.camera_settings timer setTimeout 1000 in ready": {
+   "kind": "timer",
+   "key": "setTimeout 1000 in ready",
+   "where": "camera.camera_settings",
+   "line": 57,
+   "file": "js",
+   "near": "ready",
+   "delay": "1000",
+   "shared": false
+  },
+  "camera.camera_settings timer setTimeout 2000 in ready": {
+   "kind": "timer",
+   "key": "setTimeout 2000 in ready",
+   "where": "camera.camera_settings",
+   "line": 58,
+   "file": "js",
+   "near": "ready",
+   "delay": "2000",
+   "shared": false
+  },
+  "camera.camera_settings timer setTimeout 1000 in snapShot": {
+   "kind": "timer",
+   "key": "setTimeout 1000 in snapShot",
+   "where": "camera.camera_settings",
+   "line": 124,
+   "file": "js",
+   "near": "snapShot",
+   "delay": "1000",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    124,
+    126
+   ]
+  },
+  "camera.camera_settings kit_api ui.info": {
+   "kind": "kit_api",
+   "key": "ui.info",
+   "where": "camera.camera_settings",
+   "line": 14,
+   "file": "js",
+   "near": "ready",
+   "shared": false,
+   "count": 2,
+   "lines": [
+    14,
+    15
+   ]
+  },
+  "camera.camera_settings element select#select-camera “Camera”": {
+   "kind": "element",
+   "key": "select#select-camera “Camera”",
+   "where": "camera.camera_settings",
+   "file": "html",
+   "line": 7,
+   "tag": "select",
+   "elid": "select-camera",
+   "class": "nb-input",
+   "role": "",
+   "name": "Camera",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.camera_settings element select#select-device “Device”": {
+   "kind": "element",
+   "key": "select#select-device “Device”",
+   "where": "camera.camera_settings",
+   "file": "html",
+   "line": 8,
+   "tag": "select",
+   "elid": "select-device",
+   "class": "nb-input",
+   "role": "",
+   "name": "Device",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.camera_settings element select#select-format “Format”": {
+   "kind": "element",
+   "key": "select#select-format “Format”",
+   "where": "camera.camera_settings",
+   "file": "html",
+   "line": 9,
+   "tag": "select",
+   "elid": "select-format",
+   "class": "nb-input",
+   "role": "",
+   "name": "Format",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.camera_settings element select#select-resolution “Resolution”": {
+   "kind": "element",
+   "key": "select#select-resolution “Resolution”",
+   "where": "camera.camera_settings",
+   "file": "html",
+   "line": 10,
+   "tag": "select",
+   "elid": "select-resolution",
+   "class": "nb-input",
+   "role": "",
+   "name": "Resolution",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  },
+  "camera.camera_settings element select#select-rotation “Rotation”": {
+   "kind": "element",
+   "key": "select#select-rotation “Rotation”",
+   "where": "camera.camera_settings",
+   "file": "html",
+   "line": 12,
+   "tag": "select",
+   "elid": "select-rotation",
+   "class": "nb-input",
+   "role": "",
+   "name": "Rotation",
+   "has_name": true,
+   "handlers": [],
+   "status": "field",
+   "shared": false
+  }
+ }
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Test-only stand-in (see rpicam-vid here): one test picture, written to -o.
+if grep -qs '^kitmove_camera=none' ./config.properties; then exit 1; fi
+W=640; H=480; OUT=""; prev=""
+for a in "$@"; do
+  case "$prev" in
+    --width) W="$a";;
+    --height) H="$a";;
+    -o) OUT="$a";;
+  esac
+  prev="$a"
+done
+[ -z "$OUT" ] && exit 1
+exec ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc2=size=${W}x${H}:rate=1" -vframes 1 "$OUT"
