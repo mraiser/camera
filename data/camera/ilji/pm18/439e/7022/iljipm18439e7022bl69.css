@@ -1,56 +1,20 @@
-.camtitlebar{
-  padding: 20px;
-  font-size: large;
-  color: #83bc00;
-  position:absolute;
-  z-index:1;
-  background-color:#00000088
+/* Camera on the kit (DESIGN.md v1.15, the Camera rollout design with Alex's
+   Dec 20 and Dec 22 answers): the shared header with Live, DVR and Events as
+   its tabs and ⚙, the picture full width on --ground, 24 px from each edge
+   and from the header (16 px on phones, call 7), and the open tab's controls
+   under it. camera.dvr sizes the picture so those controls stay in view. */
+.cam[hidden], .cam [hidden] { display: none !important; }
+.cam-main {
+  display: block;
+  padding: var(--space-24);
+}
+@media (max-width: 759px) {
+  .cam-main { padding: var(--space-16); }
 }
 
-.camwrap{
-  background-color:black;
-  position:absolute;
-  width:100%;
-  height:100%;
-}
-
-.cammain{
-  position:absolute;
-  top:62px;
-  left:0px;
-  bottom:0px;
-  right:0px;
-  /* C3: the tile's height follows its content now (picture at full width
-     + tab bar + tab content), which can exceed the window - scroll the
-     page body instead of clipping the tabs away */
-  overflow-y:auto;
-}
-
-/* The standalone page: the tile is a centred column whose picture and tab
-   bar fit inside the window - at most 1280px wide, and no wider than the
-   window's height allows at the camera's own ratio (--cam-ratio, set by
-   camera.dvr's adjustSizes; 16:9 until it answers). 150px is the
-   titlebar, the tab bar and a little air. --cam-below is the open tab's
-   content (DVR pickers and strip, Events strip; 0 on Live), set by
-   camera.dvr, so those controls start inside the window too (rollout
-   audit 2026-12-18, Camera #8); the picture never gets narrower than
-   320px. The Peers panel tile is bounded by the panel and keeps its
-   full width. */
-#dvrgoeshere .dvr-wrap {
-  max-width: min(1280px, max(320px, calc((100vh - 150px - var(--cam-below, 0px)) * var(--cam-ratio, 1.7778))));
-  max-width: min(1280px, max(320px, calc((100dvh - 150px - var(--cam-below, 0px)) * var(--cam-ratio, 1.7778))));
-  padding-top: 12px;
-}
-
-#dvrgoeshere {
-  /* absolute, not fixed: position:fixed creates a stacking context in
-     Blink, trapping every modal opened from inside (the settings
-     dialog's z-index:15 loses to the body-level backdrop at z-index:5
-     and the whole app renders under the veil, clicks included).
-     .cammain already pins this same rectangle. */
-  position:absolute;
-  top:0px;
-  left:0px;
-  right:0px;
-  bottom:0px;
-}
+/* "This app needs a newer Newbound" (docs/kit.md): in px, since an older
+   app.ui may lack the kit's size tokens */
+.cam-old { min-height: 100vh; padding: 24px; box-sizing: border-box; background: var(--ground); color: var(--text); font-family: var(--sans); }
+.cam-old h1 { margin: 0 0 8px; font-size: 20px; font-weight: 500; }
+.cam-old p { margin: 0 0 8px; max-width: 860px; font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+.cam-old a { color: var(--accent); }

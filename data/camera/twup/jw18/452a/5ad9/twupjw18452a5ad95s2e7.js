@@ -1,24 +1,35 @@
-var me = this; 
+var me = this;
 var ME = $('#'+me.UUID)[0];
 
+// camera.live on the kit: the live picture (MSE video, or stills every ~2 s),
+// the picture box's own message when there's no picture, Full screen on the
+// glass plate, and Camera settings in the kit's drawer (a sheet on phones),
+// with the picture paused while it's open (rollout design, call 5).
+var wrap = ME.querySelector('.live-wrap');
+var img = ME.querySelector('.live-img');
+var vid = ME.querySelector('.live-video');
+var fsB = ME.querySelector('.live-fs');
+var fsX = ME.querySelector('.live-fsx');
+var plateEl = ME.querySelector('.live-plate');
+// the glass plate shows only with a button on it (Full screen or its way back)
+function plate(){ plateEl.hidden = ME.DATA.controls == false || (fsB.hidden && fsX.hidden); }
+
 me.ready = function(){
-  me.status = ME.DATA
+  me.status = ME.DATA;
   if (!ME.DATA.peer) me.prefix = "../";
   else me.prefix = "../peer/remote/"+ME.DATA.peer+"/";
-  if (ME.DATA.controls == false) $(ME).find('.live-img-ctrls').css('display', 'none');
-  // step 0a: when nothing on this UA can go full screen (iPhone Safari has
-  // no element fullscreen and no video webkitEnterFullscreen), hide the button
-  var fsprobe = $(ME).find('.live-wrap')[0];
-  me.fsSupported = !!(fsprobe.requestFullscreen || fsprobe.webkitRequestFullscreen || $(ME).find('.live-video')[0].webkitEnterFullscreen);
-  if (!me.fsSupported) $(ME).find('.fullscreen-button').css('display', 'none');
-  // C7 / step 0b: ask available first. Only an ok reply with an empty tree
-  // is "no camera"; an error or unreachable peer shows its reason and
-  // retries with a backoff, never the test card.
+  // when nothing on this browser can go full screen (iPhone Safari has no
+  // element full screen and no video webkitEnterFullscreen), no button
+  me.fsSupported = !!(wrap.requestFullscreen || wrap.webkitRequestFullscreen || vid.webkitEnterFullscreen);
+  fsB.hidden = true;
+  plate();
+  peerName(function(name){ img.alt = 'Live picture from ' + name; });
+  // ask available first. Only an ok reply with an empty tree is "no
+  // camera"; an error or an unreachable peer says why and tries again,
+  // waiting longer each time, never the test card
   checkAvailable(1000);
 };
 
-// step 0b: distinguish ok-but-empty (no camera) from an error reply or an
-// unreachable peer (say why, retry with a growing backoff, not every second)
 function checkAvailable(delay){
   json(me.prefix+'camera/available', null, function(result){
     if (result && result.status == 'ok') {
@@ -29,7 +40,7 @@ function checkAvailable(delay){
     }
     cameraError((result && result.msg) ? result.msg : null);
     var next = Math.min((delay || 1000) * 2, 30000);
-    // stop retrying once this tile has left the page
+    // stop trying once this tile has left the page
     setTimeout(function(){ if (ME.isConnected) checkAvailable(next); }, next);
   });
 }
@@ -47,43 +58,46 @@ function waitStatus(){
   });
 }
 
-// C7: the no-camera state speaks; no test card, no polling
+// the picture box's message: what's wrong, a help line, and Camera settings
+// when the settings can fix it (rollout design, finding 17)
+function say(text, help, settings){
+  showConnecting(false);
+  img.hidden = true;
+  vid.hidden = true;
+  fsB.hidden = true;
+  fsX.hidden = true;
+  plate();
+  var box = ME.querySelector('.live-say');
+  box.querySelector('.live-say-t').textContent = text;
+  var h = box.querySelector('.live-say-h');
+  h.textContent = help || '';
+  h.hidden = !help;
+  box.querySelector('.live-set').hidden = !settings;
+  box.hidden = false;
+  $(ME).trigger('camera-empty', [true]);
+}
+ME.querySelector('.live-set').addEventListener('click', function(){ me.openSettings(this); });
+
+// no camera: the sentence, no test card, no polling
 function noCamera(){
-  showConnecting(false);
-  picture(false);
-  $(ME).find('.live-img, .live-video').css('display', 'none');
-  // step 0d: no picture, so hide ⛶ (and its exit twin); keep ⚙ so the
-  // camera can still be set up
-  $(ME).find('.fullscreen-button, .fullscreen-exit-button').css('display', 'none');
-  var el = $(ME).find('.live-nocam');
-  el.text('No camera found.').css('display', 'block');
-  peerName(function(name){ el.text('No camera found on ' + name + '.'); });
+  say('No camera found.', 'Check the cable, then reload the page.', true);
+  peerName(function(name){ ME.querySelector('.live-say-t').textContent = 'No camera found on ' + name + '.'; });
 }
 
-// cameras are attached but the settings name none: no picture, no ⛶; ⚙
-// stays, since that is where the camera gets chosen
+// cameras are attached but the settings name none
 function noDevice(){
-  showConnecting(false);
-  picture(false);
-  $(ME).find('.live-img, .live-video').css('display', 'none');
-  $(ME).find('.fullscreen-button, .fullscreen-exit-button').css('display', 'none');
-  $(ME).find('.live-nocam').text('Choose a camera in ⚙.').css('display', 'block');
+  say('Choose a camera in ⚙.', null, true);
 }
 
-// step 0b: the camera could not be reached (error reply, peer down). Say
-// why; same no-picture, no-⛶ treatment. The backoff keeps retrying.
+// the camera couldn't be reached (an error reply, a peer down): say why;
+// the backoff keeps trying
 function cameraError(reason){
-  showConnecting(false);
-  picture(false);
-  $(ME).find('.live-img, .live-video').css('display', 'none');
-  $(ME).find('.fullscreen-button, .fullscreen-exit-button').css('display', 'none');
-  var el = $(ME).find('.live-nocam');
-  el.css('display', 'block');
-  if (reason) { el.text(reason); return; }
-  peerName(function(name){ el.text("Can't reach " + name + "."); });
+  if (reason) { say(reason, null, false); return; }
+  say('', null, false);
+  peerName(function(name){ ME.querySelector('.live-say-t').textContent = "Can't reach " + name + "."; });
 }
 
-// the viewing instance's own peer list names the peer; local is this machine
+// the viewing device's own peer list names the peer; local is this machine
 function peerName(cb){
   if (!ME.DATA.peer) { cb('this machine'); return; }
   json('../peer/peers', null, function(r){
@@ -96,44 +110,35 @@ function peerName(cb){
   });
 }
 
-// Live view, best transport first: when the DVR capture stream is running
-// and the browser has MSE, play the camera/live fragmented-MP4 stream in a
-// video element; on any failure fall back to the classic ~2s JPEG polling.
+// Live view, best transport first: with MSE, play the camera/live
+// fragmented-MP4 stream in a video element; on any failure fall back to
+// stills every ~2 s.
 function start(){
   // a camera is there but none is chosen yet (never saved, or an old save
-  // wrote "null"): say so rather than ask for snapshot?device=null, which
-  // can only answer with the no-signal card
+  // wrote "null"): say so rather than ask for snapshot?device=null
   var dev = me.status && me.status.device;
   if (!dev || dev == 'null') { noDevice(); return; }
-  // a camera was found: back to picture mode (a prior error/no-camera pass
-  // may have hidden the picture and ⛶)
-  $(ME).find('.live-nocam').css('display', 'none');
-  $(ME).find('.live-img').css('display', '');
-  if (me.fsSupported) $(ME).find('.fullscreen-button').css('display', '');
+  ME.querySelector('.live-say').hidden = true;
+  $(ME).trigger('camera-empty', [false]);
+  img.hidden = !img.getAttribute('src');
+  if (me.fsSupported) fsB.hidden = false;
+  plate();
   showConnecting(true);
   // camera.live streams with DVR off too (the server opens the camera for
-  // viewers); a peer that can't answers 404, and the tile falls back to
-  // polling snapshots
+  // viewers); a peer that can't answers 404, and the tile falls back to stills
   if (window.MediaSource && !me.msefailed && !me.pause) startMSE();
   else next();
 }
 
-// C4: "Connecting…" on the tile's own background while the stream starts;
-// it goes away when the first picture (or the no-signal card) arrives
+// "Connecting…" while the stream starts; it goes when the first picture (or
+// the no-signal card) arrives
 function showConnecting(on){
-  $(ME).find('.live-connecting').css('display', on ? 'block' : 'none');
-  if (on) picture(false);
+  ME.querySelector('.live-connecting').hidden = !on;
 }
 
-// the ⚙/⛶ bar gets its dark backing only over a picture (where thin light
-// icons need it); on the empty tile it is just the icons
-function picture(on){
-  $(ME).find('.live-wrap').toggleClass('has-picture', !!on);
-}
-
-// The exact codec rides in the stream: read it from the codec config box
-// of the init segment (first fetch chunk) so any camera profile works
-// without guessing - avcC for H.264, vpcC for VP9.
+// The exact codec rides in the stream: read it from the codec config box of
+// the init segment (first fetch chunk) so any camera profile works without
+// guessing - avcC for H.264, vpcC for VP9.
 function typeFromInit(chunk){
   var hex = function(b){ return ('0'+b.toString(16)).slice(-2); };
   var dec2 = function(b){ return ('0'+b.toString(10)).slice(-2); };
@@ -150,7 +155,7 @@ function typeFromInit(chunk){
 }
 
 function startMSE(){
-  var video = $(ME).find('.live-video')[0];
+  var video = vid;
   var ms = new MediaSource();
   var aborter = new AbortController();
   var queue = [];
@@ -164,8 +169,8 @@ function startMSE(){
     try {
       if (video.src) { URL.revokeObjectURL(video.src); video.removeAttribute('src'); video.load(); }
     } catch(e) {}
-    $(ME).find('.live-video').css('display', 'none');
-    $(ME).find('.live-img').css('display', '');
+    vid.hidden = true;
+    img.hidden = !img.getAttribute('src');
   }
   me.stopMSE = teardown;
 
@@ -175,7 +180,7 @@ function startMSE(){
     teardown();
     // a stream that was playing ended: the capture restarted (settings
     // saved) or the camera dropped and the server is reopening it -
-    // reconnect instead of dropping to snapshot polling for good
+    // connect again instead of dropping to stills for good
     if (gotdata) {
       showConnecting(true);
       setTimeout(function(){ if (ME.isConnected && !me.pause) start(); }, 2000);
@@ -222,29 +227,22 @@ function startMSE(){
   });
   video.addEventListener('error', fail);
 
-  $(ME).find('.live-img').css('display', 'none');
-  $(ME).find('.live-video').css('display', 'block');
-  $(video).off('playing.conn').on('playing.conn', function(){ showConnecting(false); picture(true); });
+  img.hidden = true;
+  vid.hidden = false;
+  $(video).off('playing.conn').on('playing.conn', function(){ showConnecting(false); });
   video.muted = true;
   video.src = URL.createObjectURL(ms);
-  
-  // Wait for video metadata to load before triggering resize
-  $(video).off('loadedmetadata');
-  $(video).on('loadedmetadata', function() {
-    $(ME).find('.live-video').resize();
-  });
-  
   if (video.play) video.play().catch(function(){});
 
-  // stall watchdog: if nothing has buffered within 12s (headerless
-  // mid-stream attach on an old capture process, proxy hiccup, ...)
-  // degrade to polling instead of showing a black video forever
+  // stall watchdog: if nothing has buffered within 12 s (a mid-stream attach
+  // without headers on an old capture process, a proxy hiccup, ...) go to
+  // stills instead of showing an empty video forever
   setTimeout(function(){
     // bytes that never became video are a real failure, not a reconnect
     if (!dead && !(video.buffered && video.buffered.length)) { gotdata = false; fail(); }
   }, 12000);
 
-  // stay near the live edge; honor pause (the DVR tabs set me.pause)
+  // stay near the live edge; honor pause (the DVR tabs and the settings set me.pause)
   var watcher = setInterval(function(){
     if (dead) { clearInterval(watcher); return; }
     if (me.pause) {
@@ -270,83 +268,89 @@ function watchPause(){
 
 var q = 0;
 function next(){
-  // a detached img still loads, so without this the snapshot poll would
-  // run on after the tile leaves the page (and keep the camera open)
+  // a detached img still loads, so without this the stills would go on after
+  // the tile leaves the page (and keep the camera open)
   if (!ME.isConnected) return;
-  if (me.pause) { setTimeout(next, 1000); }
-  else if (me.status.dvr) {
-    $(ME).find('.live-img').prop("src", me.prefix+"camera/last_keyframe/y"+(q++)+".jpg");
+  if (me.pause) { setTimeout(next, 1000); return; }
+  img.hidden = false;
+  if (me.status.dvr) {
+    img.src = me.prefix+"camera/last_keyframe/y"+(q++)+".jpg";
   }
   else {
     var dev = me.status.device;
     var format = me.status.format;
     var res = me.status.resolution;
     var rot = me.status.rotation;
-    // the fallback assignment below stores the ARRAY back into
-    // me.status.resolution, so the next poll reads an array - only
-    // strings split (same guard adjustSizes always had)
+    // the fallback below stores the ARRAY back into me.status.resolution,
+    // so the next one reads an array - only strings split
     if (typeof res == "string") res = res.split("x");
     else if (!res) res = me.status.resolution = ['1920','1080'];
-    $(ME).find('.live-img').prop("src", me.prefix+"camera/snapshot/x"+(q++)+".jpg?device="+encodeURIComponent(dev)+"&format="+encodeURIComponent(format)+"&width="+res[0]+"&height="+res[1]+"&rot="+rot);
+    img.src = me.prefix+"camera/snapshot/x"+(q++)+".jpg?device="+encodeURIComponent(dev)+"&format="+encodeURIComponent(format)+"&width="+res[0]+"&height="+res[1]+"&rot="+rot;
   }
 }
 
-$(ME).find('.live-img').on("load", function(){
+img.addEventListener('load', function(){
+  if (!img.getAttribute('src')) return;
   showConnecting(false);
-  picture(true);
   setTimeout(next, 2000);
 });
-
-$(ME).find('.live-img').on("error", function(){
-  $(this).prop('src', '../app/asset/camera/no_signal.jpg');
+img.addEventListener('error', function(){
+  img.src = '../app/asset/camera/no_signal.jpg';
 });
 
-$(ME).find('.dvr-settings-button').click(function(e){
-  // the header's second line names the machine whose camera this is
-  peerName(function(name){
-    $(ME).find('.cs-sub').text(name == 'this machine' ? 'This machine' : name);
-  });
+// ---- Camera settings: the kit's drawer, 420 px on the right under the
+// header (a sheet on phones); the picture pauses while it's open, and says so
+me.openSettings = function(from){
+  var ui = document.body.ui;
+  if (me.drawer) { me.drawer.close(); return; }
+  var body = document.createElement('div');
+  var api = null;
   me.pause = true;
   if (me.stopMSE) me.stopMSE();
-  e.selector = $(ME).find(".settings-popup")[0];
-  e.closeselector = $(ME).find(".close-camera-settings")[0];
-  e.modal = true;
-  e.close = function() { 
-    json(me.prefix+'camera/status', null, function(result){
-      // keep the page's own peer: the status reply carries whatever "peer"
-      // an old save left in botd.properties (this machine's own uuid), and
-      // the next ⚙ then asked peer/remote/<own uuid> - "No such peer"
-      var peer = ME.DATA.peer;
-      me.status = ME.DATA = result.data;
-      me.status.peer = peer;
-      me.pause = false; 
-      me.msefailed = false;
-      start();
-      // C4: the tabs stay; they say what is off. Tell the tile the new state.
-      $(ME).closest('.dvr-wrap').find('.dvr-navbar').css('display', 'block');
-      $(ME).trigger('camera-status', [result.data]);
-    });
-  };
-  
-  document.body.api.ui.popup(e, function(){
-    me.status.peer = ME.DATA.peer;
-    installControl($(ME).find(".settings-popup-inner")[0], "camera", "dvr_settings", function(){}, me.status);
+  showConnecting(false);
+  $(ME).trigger('camera-paused', [true]);
+  me.status.peer = ME.DATA.peer;
+  var d = ui.drawer({
+    title: 'Camera settings',
+    body: body,
+    from: from || null,
+    foot: [
+      { label: 'Cancel' },
+      { label: 'Save', kind: 'main', onClick: function(close){ if (api) api.save(function(ok){ if (ok) close(); }); } }
+    ],
+    onClose: function(){
+      me.drawer = null;
+      if (location.hash == '#settings') history.replaceState(null, '', location.pathname + location.search);
+      // the stored settings decide what plays now; keep the page's own peer:
+      // the status carries whatever "peer" an old save left in
+      // botd.properties (this machine's own uuid)
+      json(me.prefix+'camera/status', null, function(result){
+        var peer = ME.DATA.peer;
+        if (result && result.data) { me.status = ME.DATA = result.data; me.status.peer = peer; }
+        me.pause = false;
+        me.msefailed = false;
+        $(ME).trigger('camera-paused', [false]);
+        start();
+        $(ME).trigger('camera-status', [me.status]);
+      });
+    }
   });
-});
+  if (!d) { me.pause = false; $(ME).trigger('camera-paused', [false]); return; }
+  me.drawer = d;
+  me.drawer.saveBtn = d.el.querySelector('.nb-foot .nb-btn.main');
+  installControl(body, 'camera', 'dvr_settings', function(a){ api = a; a.saveBtn = me.drawer && me.drawer.saveBtn; }, me.status);
+};
 
-// C3: ⛶ fullscreens the whole picture area (the dvr control's aspect box,
-// so DVR playback and snapshots ride along); standalone fallback is this
-// control's own wrap. The UA stretches the fullscreen element to the
-// screen and object-fit letterboxes the picture.
+// ---- Full screen fills the screen with the whole picture area (live, a
+// recorded picture, a clip); this control's own box when it stands alone ----
 function fsTarget(){
-  var pw = $(ME).closest('.picture-wrap');
-  return pw.length ? pw[0] : $(ME).find('.live-wrap')[0];
+  var pw = $(ME).closest('.cam-pic');
+  return pw.length ? pw[0] : wrap;
 }
 
-// C3: icons swap ONLY on fullscreenchange, so every exit path (Esc, the
-// exit button, the browser's own UI) restores them, and a refused request
-// changes nothing because no event fires. Document-level listener: it
-// unhooks itself once this mount leaves the page.
+// the buttons swap only on fullscreenchange, so every way out (Esc, Exit
+// full screen, the browser's own) puts them back, and a refused request
+// changes nothing. It unhooks itself once this control leaves the page.
 function fsSync(){
   if (!ME.isConnected) {
     document.removeEventListener('fullscreenchange', fsSync);
@@ -355,14 +359,14 @@ function fsSync(){
   }
   var fs = document.fullscreenElement || document.webkitFullscreenElement;
   var active = !!fs && fs.contains(ME);
-  $(ME).find('.fullscreen-button').css('display', active ? 'none' : 'inline-block');
-  $(ME).find('.fullscreen-exit-button').css('display', active ? 'inline-block' : 'none');
-  $(ME).find('.dvr-settings-button').css('display', active ? 'none' : 'inline-block');
+  fsB.hidden = active || !me.fsSupported || !ME.querySelector('.live-say').hidden;
+  fsX.hidden = !active;
+  plate();
 }
 document.addEventListener('fullscreenchange', fsSync);
 document.addEventListener('webkitfullscreenchange', fsSync);
 
-$(ME).find('.fullscreen-button').click(function(){
+fsB.addEventListener('click', function(){
   var elem = fsTarget();
   var p = null;
   try {
@@ -376,10 +380,10 @@ $(ME).find('.fullscreen-button').click(function(){
   if (p && p.catch) p.catch(function(){});
 });
 
-// the video showing in this picture area (DVR playback or live) - iPhone
-// Safari offers video-only full screen through webkitEnterFullscreen
+// the video showing in this picture area (a clip or live) - iPhone Safari
+// offers video-only full screen through webkitEnterFullscreen
 function fsVideo(){
-  var pw = $(ME).closest('.picture-wrap');
+  var pw = $(ME).closest('.cam-pic');
   var scope = pw.length ? pw[0] : ME;
   var vids = scope.querySelectorAll('video');
   var fallback = null;
@@ -391,7 +395,7 @@ function fsVideo(){
   return fallback;
 }
 
-$(ME).find('.fullscreen-exit-button').click(function(){
+fsX.addEventListener('click', function(){
   try {
     if (document.exitFullscreen) document.exitFullscreen();
     else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); /* Safari */

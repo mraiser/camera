@@ -1,52 +1,40 @@
-<div id='dvr-ui'></div>
-<div class='wrap dvr-wrap'>
-  <div class='picture-wrap'>
-    <div class='img-wrap'></div>
-    <div class='video-wrap'><video class="video-wrap-video" controls="true" autoplay="true" allowfullscreen="true" width="100%" height="100%"></video></div>
-    <div class="snap-wrap"><img class="snap-wrap-img"></div>
+<div class='cam-uiload'></div>
+<div class='cam-dvr'>
+  <div class='cam-tabs' role='tablist' aria-label='Camera' hidden>
+    <button type='button' role='tab' class='cam-tab' data-id='live' aria-selected='true'>Live</button>
+    <button type='button' role='tab' class='cam-tab' data-id='dvr' aria-selected='false' tabindex='-1'>DVR</button>
+    <button type='button' role='tab' class='cam-tab' data-id='events' aria-selected='false' tabindex='-1'>Events</button>
+    <button type='button' class='nb-ib cam-gear' aria-label='Settings' title='Settings'><img src='../app/asset/app/icons/ui/dark/settings.svg' alt=''></button>
   </div>
-  <div class='dvr-navbar hideme'>
-    <div class='navbar navbar-dark'>
-      <div class='navbar-tab selected tab-live' data-id='cam-live'>Live</div>
-      <div class='navbar-tab tab-dvr' data-id='cam-dvr'>DVR</div>
-      <div class='navbar-tab tab-events' data-id='cam-events'>Events</div>
-    </div>
-    <div class='tab-content cam-live selected'></div>
-    <div class='tab-content cam-dvr'>
-      <div class='tab-message dvr-message'></div>
-      <div class='dvr-images'></div>
-      <center class='dvr-controls'>
-        <div class='rvctable dvr-pickers'>
-          <span class='dvr-date-part'>
-            <div class='dvryearselect timeselect'></div>
-            <div class='dvrmonthselect timeselect'></div>
-            <div class='dvrdateselect timeselect'></div>
-          </span>
-          <span class='dvr-time-part'>
-            <div class='dvrhourselect timeselect'></div>:&nbsp;&nbsp;
-            <div class='dvrminselect timeselect'></div>:&nbsp;&nbsp;
-            <div class='dvrsecselect timeselect'></div>
-          </span>
+  <div class='cam-pic'>
+    <div class='cam-live'></div>
+    <div class='cam-play' hidden><video class='cam-play-v' controls playsinline></video></div>
+    <div class='cam-snap' hidden><img class='cam-snap-i' alt=''></div>
+    <div class='cam-bar' aria-live='polite'><span class='cam-bar-t'>Live</span><span class='cam-rec' hidden><span class='nb-dot run' aria-hidden='true'></span>Recording</span></div>
+  </div>
+  <div class='cam-panel cam-p-dvr' role='tabpanel' aria-label='DVR' hidden>
+    <div class='cam-msg'></div>
+    <div class='cam-dvrc' hidden>
+      <div class='cam-row'>
+        <div class='nb-field cam-day'><label class='nb-label'>Day</label><select class='nb-input cam-day-s'></select></div>
+        <fieldset class='cam-time'><legend class='nb-label'>Start time</legend>
+          <div class='cam-time-r'><select class='nb-input cam-h' aria-label='Hour'></select><span aria-hidden='true'>:</span><select class='nb-input cam-m' aria-label='Minute'></select><span aria-hidden='true'>:</span><select class='nb-input cam-s' aria-label='Second'></select></div>
+        </fieldset>
+        <div class='cam-len'>
+          <div class='cam-len-l'><label class='nb-label'>Length</label><span class='cam-len-v'>0:05</span></div>
+          <input class='cam-range cam-len-r' type='range' min='5' max='300' value='5' aria-label='Length'>
         </div>
-        <div class='rvctable dvr-duration'>
-          <div class='textinputlabel durationsliderlable'>Duration:
-            <input type='text' class='durationslidervalue'>
-          </div>
-          <input class="plainslider durationslider" type="range" min="5" max="300" value="5" tabindex="0">
+        <div class='cam-acts'>
+          <a class='nb-btn secondary cam-dl' download><img src='../app/asset/app/icons/ui/dark/download.svg' alt=''>Download clip</a>
+          <button type='button' class='nb-btn main cam-playb'><img src='../app/asset/app/icons/ui/dark/play.svg' alt=''>Play clip</button>
         </div>
-        <div class='rvctable'>
-          <button class="coloredbutton dvrplaybutton">
-            <img src="../app/asset/app/icons/ui/dark/play.svg" class="mediumicon">
-          </button>
-          <button class="coloredbutton dvrdownloadbutton">
-            <a class='download_selected' download><img src="../app/asset/app/icons/ui/dark/download.svg" class="mediumicon"></a>
-          </button>            
-        </div>
-      </center>
+      </div>
+      <p class='nb-mlabel cam-strip-l'>A picture every 2 seconds</p>
+      <div class='cam-strip' role='group' aria-label='A picture every 2 seconds'></div>
     </div>
-    <div class='tab-content cam-events'>
-      <div class='tab-message events-message'></div>
-      <div class='event-images'></div>
-    </div>
+  </div>
+  <div class='cam-panel cam-p-events' role='tabpanel' aria-label='Events' hidden>
+    <div class='cam-msg'></div>
+    <div class='cam-events'></div>
   </div>
 </div>

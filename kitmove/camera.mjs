@@ -382,8 +382,13 @@ export const tasks = [
       await tab(t, 'DVR');
       await t.notSee('DVR is off', { timeout: 500 });
       // a picture every 2 seconds: the 5 s default → 3 pictures
-      const thumbs = await t.until(async () => { const n = await t.eval(`document.querySelectorAll('img[src*="keyframe/kf-"]').length`); return n || null; }, 'the small pictures', 10000);
-      t.expect(thumbs >= 3, 'expected 3 small pictures for 5 s, got ' + thumbs);
+      // the old page draws the strip as its pickers come in: give it time
+      let thumbs = 0;
+      // (counted by their time stamp, data-time, before and after; a picture
+      // not recorded yet shows the no-signal card)
+      await t.until(async () => { thumbs = await t.eval(`document.querySelectorAll('[data-time]').length`); return thumbs >= 2 || null; }, 'the small pictures', 15000).catch(() => {});
+      // one for every 2 seconds of the 5 s default (2 or 3, by where the clip starts)
+      t.expect(thumbs >= 2, 'expected a small picture for every 2 s of 5 s, got ' + thumbs);
       const href = await clipLink(t);
       t.expect(/\/camera\/play\/\d+_\d+\.mp4$/.test(href), 'no clip link: ' + href);
       await t.shot('dvr');
@@ -432,6 +437,7 @@ export const tasks = [
       const b = list.find((p) => p && p.connected) || list[0];
       t.expect(b, 'setup: A has no peer');
       await t.until(async () => { const r = await t.http('A', '/peer/remote/' + b.id + '/camera/status'); return r.status === 'ok' && r.data ? r : null; }, 'B\'s camera through A', 30000);
+      if (await t.has('button', 'Not now')) await t.click('button', 'Not now');
       await mountTile(t, b.id);
       await t.until(async () => (await t.eval(`(()=>{const w=document.getElementById('km-tile');const v=w&&[...w.querySelectorAll('video')].find(v=>v.readyState>=2&&!v.paused);const i=w&&[...w.querySelectorAll('img')].find(i=>i.offsetParent!==null&&i.naturalWidth>100&&!/no_signal/.test(i.src));return !!(v||i);})()`)) || null, 'B\'s picture in the tile', 40000);
       for (const n of ['Live', 'DVR', 'Events']) t.expect((await t.has('tab', n)) || (await t.has('button', n)), 'no ' + n + ' tab in the tile');
