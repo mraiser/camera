@@ -1,54 +1,28 @@
-<div class='cam-section'>
-  <div class='section-title'>Camera</div>
-  <div class='section-note cam-restart-note'>Saving restarts recording.</div>
-  <div class='camera-settings-go-here'></div>
-</div>
-<hr>
-<div class='rec-section'>
-  <div class='section-title'>Recording</div>
-  <label class='switchrow'>
-    <div class="switch">
-      <input type="checkbox" class="switch-input dvr-switch" />
-      <span class="switch-label"></span>
-    </div>
-    DVR
-  </label>
-  <div class='rec-fields'>
-    <div class='textinputlabel'>Storage Directory</div>
-    <input type='text' class='textinput storagedir' placeholder='Path to storage directory'>
-    <div class='textinputlabel'>Frame Rate</div>
-    <select class='textinput select-fps'>
-      <option>30</option>
-      <option>25</option>
-      <option>20</option>
-      <option>15</option>
-      <option>10</option>
-      <option>5</option>
-    </select>
-    <label class='switchrow'>
-      <div class="switch">
-        <input type="checkbox" class="switch-input motion-switch" />
-        <span class="switch-label"></span>
-      </div>
-      Detect Motion
-    </label>
-    <div class='motion-settings'>
-      <div class='longselect'>
-        <div class='textinputlabel bottomspace'>Sensitivity <span class='sliderval rvs-sense-value'></span></div>
-        <input class="plainslider rvs-sense" type="range"  min="0" max="11" value="0" tabindex="0">
-      </div>
-      <br>
-      <div class='longselect'>
-        <div class='textinputlabel bottomspace'>Noise Cancellation <span class='sliderval rvs-noise-value'></span></div>
-        <input class="plainslider rvs-noise" type="range"  min="0" max="11" value="0" tabindex="0">
+<div class='cs'>
+  <p class='nb-help cs-for'>For the camera on this machine.</p>
+  <section class='cs-sec' aria-labelledby='cs-cam-h'>
+    <h3 class='nb-mlabel' id='cs-cam-h'>Camera</h3>
+    <div class='camera-settings-go-here'></div>
+    <p class='nb-help cam-restart-note' hidden>Saving restarts recording.</p>
+  </section>
+  <section class='cs-sec' aria-labelledby='cs-rec-h'>
+    <h3 class='nb-mlabel' id='cs-rec-h'>Recording</h3>
+    <div class='cs-dvr'></div>
+    <div class='rec-fields'>
+      <div class='cs-storage'></div>
+      <div class='cs-fps'></div>
+      <div class='cs-motion'></div>
+      <div class='motion-settings' hidden>
+        <div class='cs-slider'>
+          <div class='cs-sl-l'><label class='nb-label cs-sense-l'>Sensitivity</label><span class='cs-val rvs-sense-value'></span><span class='cs-i-sense'></span></div>
+          <input class='cam-range rvs-sense' type='range' min='0' max='11' value='0'>
+        </div>
+        <div class='cs-slider'>
+          <div class='cs-sl-l'><label class='nb-label cs-noise-l'>Noise cancellation</label><span class='cs-val rvs-noise-value'></span><span class='cs-i-noise'></span></div>
+          <input class='cam-range rvs-noise' type='range' min='0' max='11' value='0'>
+        </div>
       </div>
     </div>
-  </div>
-</div>
-<div class='dialog-footer'>
-  <div class='save-error'></div>
-  <div class='cs-foot-btns'>
-    <button type='button' class='regularbutton cancel-camera-settings'>Cancel</button>
-    <button type='button' class='coloredbutton save-camera-settings'>Save</button>
-  </div>
+  </section>
+  <p class='nb-help nb-err save-error' role='alert' hidden></p>
 </div>

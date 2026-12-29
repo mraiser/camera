@@ -1,158 +1,101 @@
-.dvr-wrap {
-  width:100%;
-  position:relative;
-  margin-left:auto;
-  margin-right:auto;
+/* camera.dvr on the kit: the picture area, a bar along its top that says
+   what it shows (Live, a recorded moment, a motion event, paused) and
+   whether the camera is recording, and the open tab under it. On the Camera
+   page the header holds the tabs and ⚙; as a Peers dashboard tile the
+   control draws its own 40 px tab row with ⚙ at its end (call 2). */
+.cam-dvr { position: relative; width: 100%; color: var(--text); font: 400 14px/1.5 var(--sans); }
+
+/* the tile's own tab row (§X.3: sentence case 14/500, the active tab --text
+   with a 2 px amber line; the others --text-dim) */
+.cam-tabs { display: flex; align-items: stretch; height: 40px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.cam-tab { appearance: none; border: 0; background: none; padding: 0 var(--space-12); font: 500 14px/40px var(--sans); color: var(--text-dim); cursor: pointer; position: relative; }
+.cam-tab:hover { color: var(--text); }
+.cam-tab[aria-selected="true"] { color: var(--text); }
+.cam-tab[aria-selected="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+.cam-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cam-gear { margin: var(--space-4) var(--space-4) var(--space-4) auto; }
+
+/* the picture: the camera's own shape (adjustSizes sets the ratio), on
+   --ground, never pure black (§X.7); on the Camera page its height gives way
+   so the open tab's controls stay in view (finding 8) */
+.cam-pic { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ground); }
+.cam-live, .cam-play, .cam-snap { position: absolute; inset: 0; }
+.cam-play-v, .cam-snap-i { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ground); }
+
+/* what the picture is, along its top, fading from --ground (§X.14): words,
+   never color alone; "Recording" with a running dot while DVR writes */
+.cam-bar { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-12); padding: var(--space-8) var(--space-12) var(--space-24); font: 500 13px/20px var(--sans); color: var(--text); background: linear-gradient(color-mix(in srgb, var(--ground) 85%, transparent), transparent); pointer-events: none; }
+.cam-bar-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cam-rec { display: inline-flex; align-items: center; gap: var(--space-4); }
+
+/* a clip plays with the browser's own controls along the bottom: Full
+   screen's plate moves up, clear of them */
+.cam-dvr.cam-playing .live-plate { bottom: calc(var(--space-32) + var(--space-24)); }
+
+.cam-panel { margin-top: var(--space-16); }
+.cam-dvr.cam-tile .cam-panel { margin: var(--space-12); }
+.cam-msg:empty { display: none; }
+
+/* the DVR tab: Day, Start time, Length, then Download clip and Play clip at
+   the right; the small pictures under them (call 3) */
+.cam-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-16) var(--space-24); }
+.cam-row .nb-field { margin: 0; }
+.cam-day-s { min-width: 168px; }
+.cam-time { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cam-time legend { padding: 0; margin-bottom: var(--space-4); }
+.cam-time-r { display: flex; align-items: center; gap: var(--space-4); color: var(--text-dim); }
+.cam-time-r .nb-input { width: 64px; font-family: var(--mono); }
+.cam-len { min-width: 200px; }
+.cam-len-l { display: flex; align-items: baseline; gap: var(--space-8); margin-bottom: var(--space-4); }
+.cam-len-v { font: 400 13px/20px var(--mono); color: var(--text); }
+.cam-acts { display: flex; gap: var(--space-8); margin-left: auto; }
+.cam-acts .nb-btn { text-decoration: none; }
+.cam-acts .nb-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+/* a slider (§X.11): the kit has none yet; tokens only, and the keyboard ring */
+.cam-range { display: block; width: 100%; height: 32px; margin: 0; background: none; accent-color: var(--accent); cursor: pointer; }
+.cam-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-control); }
+.cam-range:disabled { opacity: .45; cursor: default; }
+
+.cam-strip-l { margin: var(--space-16) 0 var(--space-8); }
+.cam-strip { display: flex; gap: var(--space-8); overflow-x: auto; padding: var(--space-4) var(--space-4) var(--space-8); }
+
+/* a small picture: --line edge, 8 px corners, its time on the glass plate;
+   the one shown large gets the 2 px amber ring (finding 12) */
+.cam-thumb { position: relative; flex: none; width: 171px; height: 96px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-control); overflow: hidden; background: var(--ground); cursor: pointer; }
+.cam-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cam-thumb:hover { border-color: var(--text-dim); }
+.cam-thumb.on, .cam-thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
+.cam-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cam-tl { position: absolute; left: var(--space-4); bottom: var(--space-4); padding: 0 var(--space-4); border: 1px solid var(--glass-edge); border-radius: var(--radius-control); background: var(--glass); backdrop-filter: blur(14px); font: 400 11px/16px var(--mono); color: var(--text); }
+@supports not (backdrop-filter: blur(1px)) { .cam-tl { background: var(--panel); } }
+
+/* the Events tab: newest first, by day, with a count (call 4) */
+.cam-day-h { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-16) 0 var(--space-8); }
+.cam-day-h:first-child { margin-top: 0; }
+.cam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--space-8); }
+.cam-card { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+.cam-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ground); }
+.cam-card span { display: block; padding: var(--space-4) var(--space-8); font: 400 13px/20px var(--mono); }
+.cam-card:hover { border-color: var(--text-dim); }
+.cam-card.on { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
+.cam-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* a message in a tab: the words, a help line, one button (§X.19's shape) */
+.cam-say { padding: var(--space-8) 0; }
+.cam-say p { margin: 0; }
+.cam-say .cam-say-h { margin-top: var(--space-4); font-size: 13px; color: var(--text-dim); }
+.cam-say .nb-btn { margin-top: var(--space-12); }
+
+.cam-dvr .cam-tooold { padding: var(--space-16); color: var(--text); }
+
+@media (max-width: 759px) {
+  .cam-acts { margin-left: 0; width: 100%; }
+  .cam-acts .nb-btn { flex: 1; justify-content: center; }
+  .cam-len { flex: 1; }
 }
 
-/* C3: the picture area is the tile's full width at the camera's own
-   aspect ratio (adjustSizes sets it from status; 16/9 until it answers),
-   so the fit is pure CSS and the layout is the same whenever it runs.
-   The tab bar and the active tab's content flow under it. */
-.dvr-wrap .picture-wrap {
-  position:relative;
-  width:100%;
-  aspect-ratio:16 / 9;
-  /* C4: no black box - the tile's own background shows while the stream
-     starts, and letterboxing bars match the tile */
-  overflow:hidden;
-}
-
-.dvr-wrap .img-wrap {
-  position:relative;
-  width:100%;
-  height:100%;
-}
-
-.dvr-wrap .snap-wrap, .dvr-wrap .video-wrap {
-  display:none;
-  position:absolute;
-  top:0px;
-  left:0px;
-  width:100%;
-  height:100%;
-  text-align:center;
-}
-
-/* C3: the playback video and the DVR snapshot fill the picture area,
-   letterboxed at their own ratio */
-.dvr-wrap .video-wrap-video, .dvr-wrap .snap-wrap-img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-/* C4: the tab bar itself is the kit's dark navbar (.navbar-dark); the
-   wrapper adds no background of its own. Tab messages say what's going on. */
-.dvr-wrap .tab-message {
-  display:none;
-  padding:14px 16px;
-  color:var(--text-dim);
-}
-
-.dvr-wrap .event-images, .dvr-wrap .dvr-images {
-  position:relative;
-  height:110px;
-  width:100%;
-  background-color:var(--panel-2);
-  white-space:nowrap;
-  /* C4: a scrollbar only when the strip overflows */
-  overflow-x:auto;
-  overflow-y:hidden;
-}
-
-/* the thumbnail strips' own thin scrollbar, never the page's (C1) */
-.dvr-wrap .event-images::-webkit-scrollbar, .dvr-wrap .dvr-images::-webkit-scrollbar {
-  background: transparent;
-  height: 10px;
-}
-
-.dvr-wrap .event-images::-webkit-scrollbar-thumb, .dvr-wrap .dvr-images::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 5px;
-}
-
-.dvr-wrap .thumbnail-wrap {
-  display:inline-block;
-  height: 96px;
-  width:auto;
-  position:relative;
-  margin:1px;
-  border:1px white solid;
-}
-
-.dvr-wrap .thumbnail {
-  height: 96px;
-}
-
-.dvr-wrap .thumbnail-timestamp {
-  color:#83bc00;
-  font-size:small;
-  position:absolute;
-  bottom:10px;
-  left:10px;
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
-}
-
-.dvr-wrap .tab-content, .dvr-wrap .tab-content table {
-  color:var(--text);
-}
-
-/* step 0b: every picker shows its whole value - compact padding, widths
-   that fit "2026"/"Nov", and the row wraps between the date and time
-   groups instead of clipping at a 360px panel */
-.dvr-wrap .dvryearselect{
-  width:74px;
-}
-
-.dvr-wrap .dvrmonthselect{
-  width:64px;
-}
-
-.dvr-wrap .dvrdateselect, .dvr-wrap .dvrhourselect, .dvr-wrap .dvrminselect, .dvr-wrap .dvrsecselect {
-  width:52px;
-}
-
-.dvr-wrap .timeselect .textinput{
-  padding:10px 6px;
-}
-
-.dvr-wrap .dvr-date-part, .dvr-wrap .dvr-time-part{
-  white-space:nowrap;
-  display:inline-block;
-}
-
-.dvr-wrap .dvryearselect, .dvr-wrap .dvrmonthselect, .dvr-wrap .dvrdateselect, .dvr-wrap .dvrhourselect, .dvr-wrap .dvrminselect, .dvr-wrap .dvrsecselect {
-  display:inline-block;
-}
-
-.dvr-wrap .floatrightbutton{
-  float:right;
-  margin-left:20px;
-}
-
-/* C4: ▶ and ⬇ read as disabled when there is nothing to play */
-.dvr-wrap .dvr-controls button[disabled]{
-  opacity:.45;
-  cursor:default;
-}
-
-.dvr-wrap .rvctable {
-  display:inline-block;
-  max-width:100%;
-  text-align:left;
-  margin-left:10px;
-  margin-right:10px;
-  margin-top:10px;
-}
-
-.dvr-wrap .durationslidervalue{
-  color:var(--text);
-  background:transparent;
-  border:1px solid var(--line);
-  width:40px;
-}
-
-.dvr-wrap .durationsliderlable{
-  margin-bottom:4px;
-}
+/* no picture (no camera, none chosen, can't reach it): the box still shows
+   where the picture goes, as a panel, with its message in it */
+.cam-dvr.cam-empty .cam-pic { background: var(--panel); border-radius: var(--radius-card); }
+.cam-dvr.cam-empty .live-wrap { background: transparent; }

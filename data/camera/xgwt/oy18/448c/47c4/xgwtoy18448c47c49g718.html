@@ -1,31 +1,19 @@
-<div class='nocam-message' style='display:none;'></div>
-<table class='cam-fields' border='0' cellpadding='0' cellspacing='0' width='100%'>
-  <tr>
-    <td width='280'>
-      <div class='textinputlabel'>Select Camera</div>
-      <select name='select-camera' class='textinput' id='select-camera'></select> 
-      <br><br>
-      <div class='textinputlabel'>Select Device</div>
-      <select name='select-device' class='textinput' id='select-device'></select> 
-      <br><br>
-      <div class='textinputlabel'>Select Device Format</div>
-      <select name='select-format' class='textinput' id='select-format'></select> 
-      <br><br>
-      <div class='textinputlabel'>Select Resolution</div>
-      <select name='select-resolution' class='textinput' id='select-resolution'></select> 
-      <br><br>
-      <div class='textinputlabel'>Select Rotation</div>
-      <select name='select-rotation' class='textinput' id='select-rotation'>
-        <option>0</option>
-        <option>90</option>
-        <option>180</option>
-        <option>270</option>
-      </select> 
-      <br><br>
-    </td>
-    <td width='20'></td>
-    <td style='vertical-align:top;'>
-      <img id="snapshot">
-    </td>
-  </tr>
-</table>
+<p class='nb-help nocam-message' hidden></p>
+<div class='cam-fields'>
+  <figure class='cs-prev'>
+    <img id='snapshot' alt='Preview of the chosen camera'>
+    <figcaption class='cs-prev-l'>Preview</figcaption>
+  </figure>
+  <div class='nb-field'><label class='nb-label' for='select-camera'>Camera</label><select name='select-camera' class='nb-input' id='select-camera'></select></div>
+  <div class='nb-field cs-f-device'><div class='nb-lrow'><label class='nb-label' for='select-device'>Device</label></div><select name='select-device' class='nb-input' id='select-device'></select></div>
+  <div class='nb-field cs-f-format'><div class='nb-lrow'><label class='nb-label' for='select-format'>Format</label></div><select name='select-format' class='nb-input' id='select-format'></select></div>
+  <div class='nb-field'><label class='nb-label' for='select-resolution'>Resolution</label><select name='select-resolution' class='nb-input' id='select-resolution'></select></div>
+  <div class='nb-field'><label class='nb-label' for='select-rotation'>Rotation</label>
+    <select name='select-rotation' class='nb-input' id='select-rotation'>
+      <option value='0'>0°</option>
+      <option value='90'>90°</option>
+      <option value='180'>180°</option>
+      <option value='270'>270°</option>
+    </select>
+  </div>
+</div>
