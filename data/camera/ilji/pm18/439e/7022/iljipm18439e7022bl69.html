@@ -1,10 +1,7 @@
 <div class='data-control' data-control='app:ui:{}'></div>
-<div class='wrap camwrap' style='display:none;'>
-  <div class='titlebar'>
-    <div class='data-control' data-control='app:home:{}' style='display:contents'></div>
-    <span class='nb-title'>Camera</span>
-  </div>
-  <div class='cammain'>
-	  <div id='dvrgoeshere'></div>
-  </div>
+<div class='cam'>
+  <div class='data-control cam-hdr' data-control='app:header:{"title":"Camera","help":"#help","tabs":[{"id":"live","label":"Live"},{"id":"dvr","label":"DVR"},{"id":"events","label":"Events"}],"active":"live","settings":true}'></div>
+  <div class='nb-frame'><main data-region='center' class='cam-main'>
+    <div class='cam-dvr'></div>
+  </main></div>
 </div>

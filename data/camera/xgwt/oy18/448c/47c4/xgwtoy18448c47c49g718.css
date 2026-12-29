@@ -1,0 +1,7 @@
+/* the Camera section's fields, with the preview on top at the drawer's
+   width, labeled on the glass plate (rollout design, finding 27) */
+.cs-prev { position: relative; margin: 0 0 var(--space-16); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: var(--ground); aspect-ratio: 16 / 9; }
+.cs-prev img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cs-prev-l { position: absolute; left: var(--space-8); top: var(--space-8); padding: 0 var(--space-8); border: 1px solid var(--glass-edge); border-radius: var(--radius-control); background: var(--glass); backdrop-filter: blur(14px); font: 400 11px/20px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+@supports not (backdrop-filter: blur(1px)) { .cs-prev-l { background: var(--panel); } }
+.nocam-message { margin: 0; color: var(--text); }

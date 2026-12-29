@@ -1,0 +1,1167 @@
+{
+ "app": "camera",
+ "root": "camera.camera",
+ "follow": [
+  "camera.dvr",
+  "camera.live",
+  "camera.dvr_settings",
+  "camera.camera_settings"
+ ],
+ "sources": {
+  "guide": "docs/guide.md",
+  "how": "docs/how-it-works.md",
+  "parity": null
+ },
+ "features": [
+  {
+   "id": "CAM-01",
+   "text": "The Camera page shows the camera's picture with **Live**, **DVR** and **Events** tabs under it.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live",
+     "browser: camera.mjs › phone"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera handler nb-header-tab .cam-hdr",
+    "camera.camera kit_api ui.route",
+    "camera.camera route #hash",
+    "camera.dvr dynamic_call json(me.prefix+'camera/status', ...)",
+    "camera.dvr element button.cam-tab “DVR”",
+    "camera.dvr element button.cam-tab “Events”",
+    "camera.dvr element button.cam-tab “Live”",
+    "camera.dvr handler resize (window)"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-02",
+   "text": "The live picture is a video stream. If the browser can't play it, or no video arrives within 12 seconds, it becomes a still picture that refreshes about every 2 seconds.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live",
+     "browser: camera.mjs › tile"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.live handler error (sb)",
+    "camera.live handler error (video)",
+    "camera.live handler load .live-img",
+    "camera.live handler sourceopen (ms)",
+    "camera.live handler updateend (sb)",
+    "camera.live timer setTimeout 1000 in next",
+    "camera.live timer setTimeout 12000 in loop",
+    "camera.live timer setTimeout 2000 in next"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-03",
+   "text": "\"Connecting…\" appears while the picture starts, and disappears when the first picture arrives.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.live handler load .live-img",
+    "camera.live timer setTimeout 1000 in waitStatus"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-04",
+   "text": "When the live video is more than 5 seconds behind, it jumps forward to the newest picture.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "live video more than 5 s behind: needs a slow network; by hand"
+   },
+   "code": [
+    "camera.live timer setInterval 2000 in loop"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-05",
+   "text": "If the live video stops (after a save, or while the camera reconnects), the page connects again by itself after 2 seconds.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "the live stream ending and reconnecting: by hand (save the settings while watching), or with a camera unplugged"
+   },
+   "code": [
+    "camera.live handler error (sb)",
+    "camera.live handler error (video)",
+    "camera.live timer setTimeout 2000 in fail"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-06",
+   "text": "With **DVR** off, the camera is only in use while someone watches it. It closes 5 seconds after the last viewer leaves.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "the camera closing 5 s after the last viewer leaves: server side; by hand on real hardware"
+   },
+   "code": [],
+   "parity": []
+  },
+  {
+   "id": "CAM-07",
+   "text": "**Full screen** fills the screen with the picture or the clip that is playing. Esc or **Exit full screen** returns. Browsers that can't do it don't show the button. On an iPhone, only the video goes full screen.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › live"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.live element button.nb-ib “Exit full screen”",
+    "camera.live element button.nb-ib “Full screen”",
+    "camera.live handler click .live-fs",
+    "camera.live handler click .live-fsx",
+    "camera.live handler fullscreenchange (document)",
+    "camera.live handler webkitfullscreenchange (document)",
+    "camera.live link ../app/asset/app/icons/ui/dark/collapse.svg",
+    "camera.live link ../app/asset/app/icons/ui/dark/expand.svg"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-08",
+   "text": "With no camera attached, the picture area says \"No camera found on this machine.\" (or the name of the other device) and hides **Full screen**. **Settings** stays.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › no-camera",
+     "browser: camera.mjs › phone-nocam"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.live command peer.peers()",
+    "camera.live dynamic_call json(me.prefix+'camera/available', ...)",
+    "camera.live element button.nb-btn “Camera settings”",
+    "camera.live handler click .live-set"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-09",
+   "text": "With a camera attached but none chosen, the picture area says \"Choose a camera in ⚙.\"",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › no-device"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.live dynamic_call json(me.prefix+'camera/status', ...)",
+    "camera.live element button.nb-btn “Camera settings”",
+    "camera.live handler click .live-set"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-10",
+   "text": "When the camera's device can't be reached, the picture area shows the reason, or \"Can't reach *name*.\", and tries again, waiting longer each time, up to 30 seconds.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "an unreachable peer's camera and the backoff: by hand (pull a peer's plug while its tile shows)"
+   },
+   "code": [
+    "camera.live command peer.peers()",
+    "camera.live dynamic_call json(me.prefix+'camera/available', ...)",
+    "camera.live timer setTimeout next in checkAvailable"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-11",
+   "text": "When a camera that was in use stops, Camera keeps trying to open it again, and recording continues when it returns. Meanwhile the live video stops moving, and the still picture shows a no-signal card.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "a camera unplugged and plugged back in: real hardware only"
+   },
+   "code": [
+    "camera.live handler error .live-img",
+    "camera.live link ../app/asset/camera/no_signal.jpg"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-12",
+   "text": "On a Mac or a Windows PC without `ffmpeg`, the picture area says that `ffmpeg` isn't installed and how to install it. On a Mac that refuses the camera, it says where to allow it.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "ffmpeg missing on a Mac or Windows PC, or a Mac refusing the camera: by hand on that OS"
+   },
+   "code": [
+    "camera.live dynamic_call json(me.prefix+'camera/available', ...)"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-13",
+   "text": "**Settings** opens **Camera settings**, with \"This machine\" or the other device's name under the title. The live picture pauses while it is open.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings",
+     "browser: camera.mjs › keyboard",
+     "browser: camera.mjs › phone",
+     "browser: camera.mjs › save",
+     "browser: camera.mjs › tile"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera handler nb-header-settings .cam-hdr",
+    "camera.camera kit_api ui.route",
+    "camera.camera route #hash",
+    "camera.dvr element button.nb-ib “Settings”",
+    "camera.dvr handler click .cam-gear",
+    "camera.dvr link ../app/asset/app/icons/ui/dark/settings.svg",
+    "camera.dvr_settings command peer.peers()",
+    "camera.dvr_settings dynamic_call json(me.prefix+'camera/settings', ...)",
+    "camera.live dynamic_call json(me.prefix+'camera/status', ...)",
+    "camera.live element button.nb-btn “Camera settings”",
+    "camera.live handler click .live-set",
+    "camera.live kit_api ui.drawer",
+    "camera.live route #hash",
+    "camera.live timer setTimeout 1000 in next",
+    "camera.live timer setTimeout 500 in watchPause"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-14",
+   "text": "**Select Camera**, **Select Device**, **Select Device Format** and **Select Resolution** list what the attached cameras offer. Each list follows the one before it.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera_settings dynamic_call json(me.prefix+'camera/available', ...)",
+    "camera.camera_settings element select#select-camera “Camera”",
+    "camera.camera_settings element select#select-device “Device”",
+    "camera.camera_settings element select#select-format “Format”",
+    "camera.camera_settings element select#select-resolution “Resolution”"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-15",
+   "text": "**Select Rotation** turns the picture by 0, 90, 180 or 270 degrees.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera_settings element select#select-rotation “Rotation”"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-16",
+   "text": "A preview shows the chosen camera. With **DVR** on, it shows the newest recorded picture instead.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera_settings timer setTimeout 1000 in ready",
+    "camera.camera_settings timer setTimeout 1000 in snapShot",
+    "camera.camera_settings timer setTimeout 2000 in ready"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-17",
+   "text": "With **DVR** off, the recording fields are grayed out.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings",
+     "browser: camera.mjs › save"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr_settings handler change (me.dvrBox)",
+    "camera.dvr_settings kit_api ui.check"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-18",
+   "text": "With **DVR** on, \"Saving restarts recording.\" appears, and **Save** restarts the recording.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings-motion",
+     "browser: camera.mjs › save"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr_settings dynamic_call json(me.prefix+'camera/settings', ...)",
+    "camera.dvr_settings handler change (me.dvrBox)",
+    "camera.dvr_settings kit_api ui.check"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-19",
+   "text": "**Frame Rate** offers 30, 25, 20, 15, 10 and 5 frames per second.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr_settings kit_api ui.field"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-20",
+   "text": "**Detect Motion** shows the **Sensitivity** and **Noise Cancellation** sliders, each from 0 to 11, with the value beside the name (for example \"8 / 11\").",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings-motion"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr_settings element input.cam-range",
+    "camera.dvr_settings handler change (me.motionBox)",
+    "camera.dvr_settings handler input (s)",
+    "camera.dvr_settings kit_api ui.check"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-21",
+   "text": "A save that fails shows \"Couldn't save:\" and the reason, and the dialog stays open. **Cancel** closes it without saving.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › settings",
+     "browser: camera.mjs › save-error",
+     "browser: camera.mjs › save"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr_settings dynamic_call json(me.prefix+'camera/settings', ...)"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-22",
+   "text": "With no camera attached, the dialog says \"No camera found on this machine.\" in place of the camera fields.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › no-camera"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera_settings command peer.peers()",
+    "camera.camera_settings dynamic_call json(me.prefix+'camera/available', ...)"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-23",
+   "text": "With **DVR** on, Camera records all the time, in 2-second pieces, with one still picture for each piece.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › save",
+     "browser: camera.mjs › dvr"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr timer setInterval 15000 in build",
+    "camera.dvr_settings kit_api ui.field"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-24",
+   "text": "Recordings, pictures, events and saved clips older than 2 days are deleted. Camera checks every minute.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "deleting recordings older than 2 days: server side (remove_old); by hand"
+   },
+   "code": [],
+   "parity": []
+  },
+  {
+   "id": "CAM-25",
+   "text": "The **DVR** tab says \"DVR is off. Turn it on in ⚙ Settings.\" or \"No recordings yet.\" when there is nothing to show.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr-off"
+    ],
+    "note": "*none*"
+   },
+   "code": [],
+   "parity": []
+  },
+  {
+   "id": "CAM-26",
+   "text": "The **DVR** tab opens at the newest recording, and its date and time lists only offer recorded times.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr dynamic_call json(me.prefix+'camera/status', ...)",
+    "camera.dvr element select.nb-input",
+    "camera.dvr element select.nb-input “Hour”",
+    "camera.dvr element select.nb-input “Minute”",
+    "camera.dvr element select.nb-input “Second”",
+    "camera.dvr handler change (s)"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-27",
+   "text": "**Duration** goes from 5 seconds to 5 minutes. The row of small pictures shows one for every 2 seconds, and clicking one shows it large.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr element input.cam-range “Length”",
+    "camera.dvr handler change .cam-len-r",
+    "camera.dvr handler click (b)",
+    "camera.dvr handler error (.onerror)",
+    "camera.dvr handler error .cam-snap-i",
+    "camera.dvr handler input .cam-len-r",
+    "camera.dvr link ../app/asset/camera/no_signal.jpg"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-28",
+   "text": "The play button plays the chosen clip. The download button saves it as an MP4 file.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr element a.nb-btn “Download clip”",
+    "camera.dvr element button.nb-btn “Play clip”",
+    "camera.dvr handler click .cam-playb",
+    "camera.dvr link ../app/asset/app/icons/ui/dark/download.svg",
+    "camera.dvr link ../app/asset/app/icons/ui/dark/play.svg"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-29",
+   "text": "With **Detect Motion** on, Camera compares each new still picture with the one before, and records a motion event while they differ by more than **Sensitivity** allows.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › events"
+    ],
+    "note": "*none*"
+   },
+   "code": [],
+   "parity": []
+  },
+  {
+   "id": "CAM-30",
+   "text": "The **Events** tab shows the newest 500 events as small pictures with date and time. Clicking one plays it, from 2 seconds before to 2 seconds after.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › events"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr dynamic_call json(me.prefix+'camera/events', ...)",
+    "camera.dvr dynamic_call json(me.prefix+'camera/events_page', ...)",
+    "camera.dvr handler click (b)",
+    "camera.dvr handler click .cam-card.on"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-31",
+   "text": "The **Events** tab says \"Motion detection is off. Turn it on in ⚙ Settings.\" or \"No motion events yet.\" when there is nothing to show.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › dvr-off"
+    ],
+    "note": "*none*"
+   },
+   "code": [],
+   "parity": []
+  },
+  {
+   "id": "CAM-32",
+   "text": "The **Peers** dashboard can show a **Camera/DVR** tile for another device's camera (⋮ → **Add Control** → **Camera/DVR**), with the same tabs and **Settings**.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › tile"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.camera_settings link ../peer/remote/",
+    "camera.dvr element button.cam-tab “DVR”",
+    "camera.dvr element button.cam-tab “Events”",
+    "camera.dvr element button.cam-tab “Live”",
+    "camera.dvr element button.nb-ib “Settings”",
+    "camera.dvr handler click (b)",
+    "camera.dvr handler click .cam-gear",
+    "camera.dvr handler click .cam-tab",
+    "camera.dvr handler keydown (b)",
+    "camera.dvr link ../app/asset/app/icons/ui/dark/settings.svg",
+    "camera.dvr link ../peer/remote/",
+    "camera.dvr shortcut ArrowLeft",
+    "camera.dvr shortcut ArrowRight",
+    "camera.dvr shortcut End",
+    "camera.dvr shortcut Home",
+    "camera.dvr_settings command peer.peers()",
+    "camera.dvr_settings link ../peer/remote/",
+    "camera.live link ../peer/remote/"
+   ],
+   "parity": []
+  },
+  {
+   "id": "CAM-33",
+   "text": "**Alert settings**, under the bell, has two switches for Camera, both off by default: **Motion seen**, at most one a minute, and **Camera went offline**, once each time the camera stops.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "the Motion seen and Camera went offline alerts: core's Alert settings, tested in core; the events by hand"
+   },
+   "code": [],
+   "parity": []
+  },
+  {
+   "id": "CAM-34",
+   "text": "Camera finds Raspberry Pi ribbon-cable cameras (listed as \"Raspberry Pi - \" and the sensor name) and USB cameras on Linux, cameras on a Mac (not its screens), and cameras on Windows.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "manual",
+    "refs": [],
+    "note": "*none*",
+    "why": "finding Pi, USB, Mac and Windows cameras: real hardware on each; the suite runs the Pi path with a test camera"
+   },
+   "code": [],
+   "parity": []
+  }
+ ],
+ "parity_rows": [],
+ "parity_notes": [],
+ "code_review": {
+  "camera.dvr dynamic_call json(me.prefix+'camera/status', ...)": [
+   "CAM-01",
+   "CAM-26"
+  ],
+  "camera.dvr dynamic_call json(me.prefix+'camera/events_page', ...)": [
+   "CAM-30"
+  ],
+  "camera.dvr dynamic_call json(me.prefix+'camera/events', ...)": [
+   "CAM-30"
+  ],
+  "camera.dvr link ../peer/remote/": [
+   "CAM-32"
+  ],
+  "camera.dvr link ../app/asset/camera/no_signal.jpg": [
+   "CAM-27"
+  ],
+  "camera.dvr link ../app/asset/app/icons/ui/dark/play.svg": [
+   "CAM-28"
+  ],
+  "camera.dvr link ../app/asset/app/icons/ui/dark/download.svg": [
+   "CAM-28"
+  ],
+  "camera.dvr kit_api ui.initNavbar": [
+   "CAM-01"
+  ],
+  "camera.dvr kit_api ui.initSliders": [
+   "CAM-27"
+  ],
+  "camera.dvr element input.durationslidervalue": [
+   "CAM-27"
+  ],
+  "camera.dvr element input.plainslider": [
+   "CAM-27"
+  ],
+  "camera.dvr element button.coloredbutton": [
+   "CAM-28"
+  ],
+  "camera.dvr element a.download_selected": [
+   "CAM-28"
+  ],
+  "camera.live command peer.peers()": [
+   "CAM-08",
+   "CAM-10"
+  ],
+  "camera.live dynamic_call json(me.prefix+'camera/available', ...)": [
+   "CAM-08",
+   "CAM-10",
+   "CAM-12"
+  ],
+  "camera.live dynamic_call json(me.prefix+'camera/status', ...)": [
+   "CAM-09",
+   "CAM-13"
+  ],
+  "camera.live link ../peer/remote/": [
+   "CAM-32"
+  ],
+  "camera.live link ../app/asset/camera/no_signal.jpg": [
+   "CAM-11"
+  ],
+  "camera.live link ../app/asset/app/icons/ui/dark/settings.svg": [
+   "CAM-13"
+  ],
+  "camera.live handler sourceopen (ms)": [
+   "CAM-02"
+  ],
+  "camera.live handler updateend (sb)": [
+   "CAM-02"
+  ],
+  "camera.live handler error (sb)": [
+   "CAM-02",
+   "CAM-05"
+  ],
+  "camera.live handler error (video)": [
+   "CAM-02",
+   "CAM-05"
+  ],
+  "camera.live handler fullscreenchange (document)": [
+   "CAM-07"
+  ],
+  "camera.live handler webkitfullscreenchange (document)": [
+   "CAM-07"
+  ],
+  "camera.live timer setTimeout next in checkAvailable": [
+   "CAM-10"
+  ],
+  "camera.live timer setTimeout 1000 in waitStatus": [
+   "CAM-03"
+  ],
+  "camera.live timer setTimeout 2000 in fail": [
+   "CAM-05"
+  ],
+  "camera.live timer setTimeout 12000 in loop": [
+   "CAM-02"
+  ],
+  "camera.live timer setInterval 2000 in loop": [
+   "CAM-04"
+  ],
+  "camera.live timer setTimeout 500 in watchPause": [
+   "CAM-13"
+  ],
+  "camera.live timer setTimeout 1000 in next": [
+   "CAM-02",
+   "CAM-13"
+  ],
+  "camera.live timer setTimeout 2000 in next": [
+   "CAM-02"
+  ],
+  "camera.live kit_api ui.popup": [
+   "CAM-13"
+  ],
+  "camera.live element button.dvr-settings-button “Settings”": [
+   "CAM-13"
+  ],
+  "camera.live element button.fullscreen-button “Full screen”": [
+   "CAM-07"
+  ],
+  "camera.live element button.fullscreen-exit-button “Exit full screen”": [
+   "CAM-07"
+  ],
+  "camera.live element button.popupcard-close “Close”": [
+   "CAM-13",
+   "CAM-21"
+  ],
+  "camera.dvr_settings dynamic_call json(me.prefix+'camera/settings', ...)": [
+   "CAM-13",
+   "CAM-18",
+   "CAM-21"
+  ],
+  "camera.dvr_settings link ../peer/remote/": [
+   "CAM-32"
+  ],
+  "camera.dvr_settings kit_api ui.initSliders": [
+   "CAM-20"
+  ],
+  "camera.dvr_settings element input.switch-input": [
+   "CAM-17",
+   "CAM-18",
+   "CAM-20"
+  ],
+  "camera.dvr_settings element input.textinput": [
+   "CAM-23"
+  ],
+  "camera.dvr_settings element select.textinput “30 25 20 15 10 5”": [
+   "CAM-19"
+  ],
+  "camera.dvr_settings element input.plainslider": [
+   "CAM-20"
+  ],
+  "camera.dvr_settings element button.regularbutton “Cancel”": [
+   "CAM-21"
+  ],
+  "camera.dvr_settings element button.coloredbutton “Save”": [
+   "CAM-18",
+   "CAM-21"
+  ],
+  "camera.camera_settings command peer.peers()": [
+   "CAM-22"
+  ],
+  "camera.camera_settings dynamic_call json(me.prefix+'camera/available', ...)": [
+   "CAM-14",
+   "CAM-22"
+  ],
+  "camera.camera_settings link ../peer/remote/": [
+   "CAM-32"
+  ],
+  "camera.camera_settings timer setTimeout 1000 in ready": [
+   "CAM-16"
+  ],
+  "camera.camera_settings timer setTimeout 2000 in ready": [
+   "CAM-16"
+  ],
+  "camera.camera_settings timer setTimeout 1000 in snapShot": [
+   "CAM-16"
+  ],
+  "camera.camera_settings element select#select-camera": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-device": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-format": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-resolution": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-rotation “0 90 180 270”": [
+   "CAM-15"
+  ],
+  "app.home command app.read(lib,id)": "kit: ⌂ (All apps) in the title bar; on the kit app:header mounts app:home",
+  "app.home command app.newlib(lib,readers,writers)": "kit: ⌂ (All apps) in the title bar; on the kit app:header mounts app:home",
+  "app.home link ../app/index.html": "kit: ⌂ (All apps) in the title bar; on the kit app:header mounts app:home",
+  "app.home storage runtime record tasklists": "kit: ⌂ (All apps) in the title bar; on the kit app:header mounts app:home",
+  "app.home element a.nb-home “All apps”": "kit: ⌂ (All apps) in the title bar; on the kit app:header mounts app:home",
+  "app.select handler change select": "kit: app:select, the older kit picker the DVR tab's six time pickers use",
+  "app.alerts command app.exec(lib,id,args)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts command app.read(lib,id)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts link ../app/asset/app/alerts-sw.js": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts link ../app/asset/app/icons/": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts command app.exec()": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts server_event window.NBAlerts": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler statechange (w)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler message (navigator.serviceWorker)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler nb-slot (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler pointerdown (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler keydown (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler click (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler nb-ui-ready (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler storage (window)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler nb-socket (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler visibilitychange (document)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler click (btn)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler scroll .nba-chips": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler pagehide (window)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler click [data-k=\"p:close\"]": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler keydown [data-k=\"p:close\"]": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler input [data-k=\"p:close\"]": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler change [data-k=\"p:close\"]": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler focusin [data-k=\"p:close\"]": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler focusout [data-k=\"p:close\"]": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler mousedown (SCRIM)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler resize (window)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts handler change (PHONE)": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts storage_event storage event nb.alerts.opened": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut Tab": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut Enter": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut  ": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut Delete": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut Backspace": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut ArrowDown": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut ArrowUp": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut Home": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut End": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut shift+Escape": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts shortcut shift+Tab": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setTimeout FADE_MS in toast": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setTimeout 2000 in fade": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setTimeout FADE_MS in test": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setInterval POLL_MS in start": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setInterval PRESENCE_MS in start": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setTimeout 150 in list": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setTimeout 6000 in removeRows": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setInterval 30000 in openPanel": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts timer setTimeout 400 in closePanel": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.alerts storage localStorage nb.alerts.": "kit: core's alerts (app.alerts), mounted by ⌂; tested in core. CAM-33 is the Camera kinds in it",
+  "app.https command app.secure_url(host)": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "app.https server_event window.NBSecure": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "app.https handler click (document)": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "app.https timer setTimeout 5000 in reachable": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "app.https timer setTimeout 1400 in go": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "app.https storage localStorage nbs.": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "app.https route #hash": "kit: core's secure-address card (app.https), mounted by ⌂; tested in core",
+  "camera.camera link ../peer/index.html": "internal: the 'needs a newer Newbound' message's Open Peers link (docs/kit.md)",
+  "camera.camera link ../app/index.html": "internal: the 'needs a newer Newbound' message's All apps link (docs/kit.md)",
+  "camera.camera handler nb-header-tab .cam-hdr": [
+   "CAM-01"
+  ],
+  "camera.camera handler nb-header-settings .cam-hdr": [
+   "CAM-13"
+  ],
+  "camera.camera handler click (ME)": "kit: ? (Help) opens Camera help on the right, like Applications",
+  "camera.camera timer setTimeout 8000 in ready": "internal: 'needs a newer Newbound' when app.ui never calls uiReady (docs/kit.md)",
+  "camera.camera route #hash": [
+   "CAM-01",
+   "CAM-13"
+  ],
+  "camera.camera kit_api ui.drawer": "kit: Camera help, the ? drawer",
+  "camera.camera kit_api ui.route": [
+   "CAM-01",
+   "CAM-13"
+  ],
+  "camera.dvr link ../app/asset/app/icons/ui/dark/settings.svg": [
+   "CAM-13",
+   "CAM-32"
+  ],
+  "camera.dvr handler click (b)": [
+   "CAM-27",
+   "CAM-30",
+   "CAM-32"
+  ],
+  "camera.dvr handler keydown (b)": [
+   "CAM-32"
+  ],
+  "camera.dvr handler click .cam-gear": [
+   "CAM-13",
+   "CAM-32"
+  ],
+  "camera.dvr handler click .cam-tab": [
+   "CAM-32"
+  ],
+  "camera.dvr handler change (s)": [
+   "CAM-26"
+  ],
+  "camera.dvr handler input .cam-len-r": [
+   "CAM-27"
+  ],
+  "camera.dvr handler change .cam-len-r": [
+   "CAM-27"
+  ],
+  "camera.dvr handler error .cam-snap-i": [
+   "CAM-27"
+  ],
+  "camera.dvr handler click .cam-playb": [
+   "CAM-28"
+  ],
+  "camera.dvr handler click .cam-card.on": [
+   "CAM-30"
+  ],
+  "camera.dvr handler resize (window)": [
+   "CAM-01"
+  ],
+  "camera.dvr handler error (.onerror)": [
+   "CAM-27"
+  ],
+  "camera.dvr shortcut ArrowRight": [
+   "CAM-32"
+  ],
+  "camera.dvr shortcut ArrowLeft": [
+   "CAM-32"
+  ],
+  "camera.dvr shortcut Home": [
+   "CAM-32"
+  ],
+  "camera.dvr shortcut End": [
+   "CAM-32"
+  ],
+  "camera.dvr timer setInterval 15000 in build": [
+   "CAM-23"
+  ],
+  "camera.dvr element button.cam-tab “Live”": [
+   "CAM-01",
+   "CAM-32"
+  ],
+  "camera.dvr element button.cam-tab “DVR”": [
+   "CAM-01",
+   "CAM-32"
+  ],
+  "camera.dvr element button.cam-tab “Events”": [
+   "CAM-01",
+   "CAM-32"
+  ],
+  "camera.dvr element button.nb-ib “Settings”": [
+   "CAM-13",
+   "CAM-32"
+  ],
+  "camera.dvr element select.nb-input": [
+   "CAM-26"
+  ],
+  "camera.dvr element select.nb-input “Hour”": [
+   "CAM-26"
+  ],
+  "camera.dvr element select.nb-input “Minute”": [
+   "CAM-26"
+  ],
+  "camera.dvr element select.nb-input “Second”": [
+   "CAM-26"
+  ],
+  "camera.dvr element input.cam-range “Length”": [
+   "CAM-27"
+  ],
+  "camera.dvr element a.nb-btn “Download clip”": [
+   "CAM-28"
+  ],
+  "camera.dvr element button.nb-btn “Play clip”": [
+   "CAM-28"
+  ],
+  "camera.live link ../app/asset/app/icons/ui/dark/expand.svg": [
+   "CAM-07"
+  ],
+  "camera.live link ../app/asset/app/icons/ui/dark/collapse.svg": [
+   "CAM-07"
+  ],
+  "camera.live handler click .live-set": [
+   "CAM-08",
+   "CAM-09",
+   "CAM-13"
+  ],
+  "camera.live handler load .live-img": [
+   "CAM-02",
+   "CAM-03"
+  ],
+  "camera.live handler error .live-img": [
+   "CAM-11"
+  ],
+  "camera.live handler click .live-fs": [
+   "CAM-07"
+  ],
+  "camera.live handler click .live-fsx": [
+   "CAM-07"
+  ],
+  "camera.live route #hash": [
+   "CAM-13"
+  ],
+  "camera.live kit_api ui.drawer": [
+   "CAM-13"
+  ],
+  "camera.live element button.nb-btn “Camera settings”": [
+   "CAM-08",
+   "CAM-09",
+   "CAM-13"
+  ],
+  "camera.live element button.nb-ib “Full screen”": [
+   "CAM-07"
+  ],
+  "camera.live element button.nb-ib “Exit full screen”": [
+   "CAM-07"
+  ],
+  "camera.dvr_settings command peer.peers()": [
+   "CAM-13",
+   "CAM-32"
+  ],
+  "camera.dvr_settings handler input (s)": [
+   "CAM-20"
+  ],
+  "camera.dvr_settings handler change (me.dvrBox)": [
+   "CAM-17",
+   "CAM-18"
+  ],
+  "camera.dvr_settings handler change (me.motionBox)": [
+   "CAM-20"
+  ],
+  "camera.dvr_settings kit_api ui.check": [
+   "CAM-17",
+   "CAM-18",
+   "CAM-20"
+  ],
+  "camera.dvr_settings kit_api ui.info": "kit: the ⓘ with Show details (Alex, Dec 22): help and setting keys",
+  "camera.dvr_settings kit_api ui.field": [
+   "CAM-19",
+   "CAM-23"
+  ],
+  "camera.dvr_settings element input.cam-range": [
+   "CAM-20"
+  ],
+  "camera.camera_settings kit_api ui.info": "kit: the ⓘ with Show details (Alex, Dec 22): help and setting keys",
+  "camera.camera_settings element select#select-camera “Camera”": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-device “Device”": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-format “Format”": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-resolution “Resolution”": [
+   "CAM-14"
+  ],
+  "camera.camera_settings element select#select-rotation “Rotation”": [
+   "CAM-15"
+  ]
+ }
+}
