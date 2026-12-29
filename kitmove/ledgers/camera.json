@@ -1162,6 +1162,7 @@
   ],
   "camera.camera_settings element select#select-rotation “Rotation”": [
    "CAM-15"
-  ]
+  ],
+  "camera.live kit_api ui.thisApp": "kit: This app ends Camera settings (the kit's ui.thisApp, kit ui.version 7, DESIGN.md v1.17), tested by core's gear tasks"
  }
 }
