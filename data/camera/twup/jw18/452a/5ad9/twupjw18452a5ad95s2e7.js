@@ -339,6 +339,10 @@ me.openSettings = function(from){
   me.drawer = d;
   me.drawer.saveBtn = d.el.querySelector('.nb-foot .nb-btn.main');
   installControl(body, 'camera', 'dvr_settings', function(a){ api = a; a.saveBtn = me.drawer && me.drawer.saveBtn; }, me.status);
+  // This app (DESIGN.md §X.12 v1.17, the kit's ui.thisApp) ends the drawer:
+  // this device's Camera only, not a peer's camera shown here (Peers'
+  // dashboard); an older Newbound has none
+  if (ui.thisApp && !ME.DATA.peer) ui.thisApp(d.body, { id: 'camera' });
 };
 
 // ---- Full screen fills the screen with the whole picture area (live, a
