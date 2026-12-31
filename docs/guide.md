@@ -115,6 +115,7 @@ Settings
 - `CAM-20` **Detect Motion** shows the **Sensitivity** and **Noise Cancellation** sliders, each from 0 to 11, with the value beside the name (for example "8 / 11").
 - `CAM-21` A save that fails shows "Couldn't save:" and the reason, and the dialog stays open. **Cancel** closes it without saving.
 - `CAM-22` With no camera attached, the dialog says "No camera found on this machine." in place of the camera fields.
+- `CAM-35` The **Recording** section ends with a line on FFmpeg: "Uses FFmpeg, found on this device, for the live picture, recordings, still pictures and clips." and **About FFmpeg**, or "FFmpeg isn’t on this device. Without it, Camera can’t show or record anything. Camera never installs it for you." **About FFmpeg** opens **Made by others · Camera**. A Newbound without that notice shows the line alone.
 
 Recording
 
@@ -161,6 +162,10 @@ Everywhere else
 - After "No camera found", Camera doesn't notice a newly connected camera until you reload the page.
 - When the camera stops sending video, the live video stops moving but says nothing. Only the still picture shows the no-signal card.
 
+## Made by others
+
+Camera uses FFmpeg, a free program we didn't write (third-party software). It turns the camera's video into the live picture, recordings, still pictures and clips. Camera never downloads or installs it: it runs the copy already on the device. **About FFmpeg** in **Settings**, or ⚙ › This app › **Made by others**, says what it is, why it's here, and what it can and can't do.
+
 ## If something goes wrong
 
 | What you see | What to do |
@@ -168,6 +173,7 @@ Everywhere else
 | "No camera found on this machine." | Check the cable. On Linux, install `v4l-utils` for USB cameras. On a Raspberry Pi camera, check that `rpicam-vid` works. Then reload the page. |
 | "Choose a camera in ⚙." | Open **Settings**, choose the camera and press **Save**. |
 | A message that `ffmpeg` isn't installed | Install it as the message says, then restart Newbound. |
+| "FFmpeg isn’t on this device." in **Settings** | Install it (see Before you start), then open **Settings** again. If it still says so, restart Newbound. |
 | A message that macOS didn't let Newbound open the camera | Allow the camera for the app Newbound runs in, in System Settings > Privacy & Security > Camera. Then restart Newbound. |
 | "Can't reach *name*." | The other device is offline or not connected. Check it in **Peers**. |
 | The no-signal card, or a live picture that doesn't move | The camera stopped sending video. Camera keeps trying. Check the cable and the power. |

@@ -18,6 +18,9 @@
 .cs .cs-val { font: 400 13px/20px var(--mono); color: var(--text); }
 .cs .rec-fields.dimmed .cs-sl-l { opacity: .45; }
 .cs .save-error { margin-top: var(--space-16); }
+/* the FFmpeg line (Made by others, §X.23): under the Recording fields, never
+   dimmed with them, since the live picture needs FFmpeg too */
+.cs .cs-ffmpeg { margin: var(--space-16) 0 0; }
 .cs .cs-dvr, .cs .cs-motion { display: flex; align-items: center; }
 .cs .cs-dvr .nb-check-l, .cs .cs-motion .nb-check-l { margin: 0; }
 .cs .cs-dvr, .cs .cs-motion { margin-bottom: var(--space-8); }

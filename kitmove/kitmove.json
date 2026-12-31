@@ -25,7 +25,8 @@
      "limit": "10"
     },
     "camera.camera.events": {},
-    "camera.camera.moon": {}
+    "camera.camera.moon": {},
+    "camera.camera.notices": {}
    },
    "manual": {
     "CAM-04": "live video more than 5 s behind: needs a slow network; by hand",

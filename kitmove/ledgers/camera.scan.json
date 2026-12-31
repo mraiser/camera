@@ -1007,7 +1007,7 @@
    "kind": "command",
    "key": "peer.peers",
    "where": "camera.dvr_settings",
-   "line": 78,
+   "line": 82,
    "file": "js",
    "near": "peerName",
    "lib": "peer",
@@ -1021,19 +1021,37 @@
    "groups": "",
    "returntype": "JSONArray"
   },
+  "camera.dvr_settings command camera.notices()": {
+   "kind": "command",
+   "key": "camera.notices",
+   "where": "camera.dvr_settings",
+   "line": 101,
+   "file": "js",
+   "near": "ffmpegLine",
+   "lib": "camera",
+   "cmd": "notices",
+   "via": "json",
+   "sent_params": [],
+   "shared": false,
+   "resolved": true,
+   "ctl": "camera",
+   "declared_params": [],
+   "groups": "",
+   "returntype": "JSONObject"
+  },
   "camera.dvr_settings dynamic_call json(me.prefix+'camera/settings', ...)": {
    "kind": "dynamic_call",
    "key": "json(me.prefix+'camera/settings', ...)",
    "where": "camera.dvr_settings",
-   "line": 59,
+   "line": 63,
    "file": "js",
    "near": "ready",
    "via": "json",
    "shared": false,
    "count": 2,
    "lines": [
-    59,
-    132
+    63,
+    169
    ]
   },
   "camera.dvr_settings link ../peer/remote/": {
@@ -1060,7 +1078,7 @@
    "kind": "handler",
    "key": "change (me.dvrBox)",
    "where": "camera.dvr_settings",
-   "line": 55,
+   "line": 59,
    "file": "js",
    "near": "ready",
    "event": "change",
@@ -1071,11 +1089,22 @@
    "kind": "handler",
    "key": "change (me.motionBox)",
    "where": "camera.dvr_settings",
-   "line": 56,
+   "line": 60,
    "file": "js",
    "near": "ready",
    "event": "change",
    "target": "(me.motionBox)",
+   "shared": false
+  },
+  "camera.dvr_settings handler click (a)": {
+   "kind": "handler",
+   "key": "click (a)",
+   "where": "camera.dvr_settings",
+   "line": 114,
+   "file": "js",
+   "near": "ffmpegLine",
+   "event": "click",
+   "target": "(a)",
    "shared": false
   },
   "camera.dvr_settings kit_api ui.check": {
@@ -1121,6 +1150,15 @@
     22,
     27
    ]
+  },
+  "camera.dvr_settings kit_api ui.madeByOthers": {
+   "kind": "kit_api",
+   "key": "ui.madeByOthers",
+   "where": "camera.dvr_settings",
+   "line": 116,
+   "file": "js",
+   "near": "ffmpegLine",
+   "shared": false
   },
   "camera.dvr_settings element input.cam-range": {
    "kind": "element",
