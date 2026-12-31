@@ -9,7 +9,7 @@ Camera is one library, `camera`, with a Rust crate (`camera/`, a hot-reload dyli
 | `camera.camera` | The Camera page (`/camera/index.html`): title bar with ⌂, then `camera.dvr` |
 | `camera.dvr` | The picture area plus the **Live**, **DVR** and **Events** tabs. Also the Peers dashboard tile, type `camera:dvr`, title **Camera/DVR** |
 | `camera.live` | The live picture, the "No camera found" states, **Settings** and **Full screen** |
-| `camera.dvr_settings` | **Camera settings** dialog body: the **Camera** section and the **Recording** section, **Cancel**, **Save** |
+| `camera.dvr_settings` | **Camera settings** dialog body: the **Camera** section and the **Recording** section (ending with the FFmpeg line and **About FFmpeg**), **Cancel**, **Save** |
 | `camera.camera_settings` | The camera pickers and the preview inside the **Camera** section |
 
 Every control passes `peer` down. With no peer, a control calls `../camera/<cmd>`. With a peer, it calls `../peer/remote/<peer>/camera/<cmd>`.
@@ -36,6 +36,7 @@ All commands are Rust. Their source is the `.rs` attachment of each command reco
 | `on_capture(jpg, timestamp, mp4)` | Handler for the `keyframe` event: writes the JPEG, then runs motion detection |
 | `remove_old` | Deletes old files from the storage folder |
 | `init` | Boot timer, 2 s after start: starts recording and the retention loop when `dvr` is on, and registers `camera:dvr` in `runtime/controls_available` |
+| `notices` | Made by others (DESIGN.md §X.23): `{device, term: "software", before: [], line: "", items}`. `items` holds one FFmpeg item (the seven answers, `out: "No"`, `tech: "ffmpeg at <path>"`) only when FFmpeg is found the way Camera runs it: on the `PATH` (on Windows also Newbound's folder and the system folders, Rust's search order). It looks at the disk only: it runs nothing and contacts nothing. Kit `ui.version` 11 reads it for ⚙ › This app, Device settings and **About FFmpeg** |
 
 ## Finding cameras
 
@@ -144,6 +145,7 @@ An event clip runs from 2 s before the event's first frame to 2 s after its last
 - Nothing leaves the device unless another device asks for it. Camera uses no outside service.
 - A Peers dashboard tile on another device calls every command through `peer.remote`. The live video, the still pictures, the clips and the settings go over the encrypted peer link.
 - Alerts use the local `app NOTIFY` event and stay on the device with the camera.
+- FFmpeg is never given a network address. Camera hands it a camera on the device, video through a pipe, or files on the device (`notices` says so in **About FFmpeg**).
 
 ## Security
 
@@ -247,3 +249,4 @@ Setup for every check unless it says otherwise: one Newbound instance A with Cam
 | `CAM-32` | On B, open A in Peers → **Dashboard** → ⋮ → **Add Control** → **Camera/DVR** | A's camera with all three tabs and **Settings** | *none* |
 | `CAM-33` | Turn on both switches in **Alert settings** (under the bell); cause motion twice in 30 s; unplug the camera | One **Motion seen** alert; one **Camera went offline** alert | *none* |
 | `CAM-34` | Open **Settings** on a Pi with a CSI camera, on a Mac, and on Windows | "Raspberry Pi - <sensor>"; the Mac's cameras without screens; the PC's cameras | *none* |
+| `CAM-35` | Open **Settings** with `ffmpeg` on the `PATH`; press **About FFmpeg**, then Esc; start Newbound with a `PATH` without `ffmpeg` and open **Settings** again | The FFmpeg line and **About FFmpeg**; **Made by others · Camera** with FFmpeg and where it was found; Esc puts the keyboard on ⚙; then "FFmpeg isn’t on this device…" without the link | *none* |
