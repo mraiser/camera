@@ -708,6 +708,26 @@
    },
    "code": [],
    "parity": []
+  },
+  {
+   "id": "CAM-35",
+   "text": "The **Recording** section ends with a line on FFmpeg: \"Uses FFmpeg, found on this device, for the live picture, recordings, still pictures and clips.\" and **About FFmpeg**, or \"FFmpeg isn’t on this device. Without it, Camera can’t show or record anything. Camera never installs it for you.\" **About FFmpeg** opens **Made by others · Camera**. A Newbound without that notice shows the line alone.",
+   "sources": [
+    "docs"
+   ],
+   "test": {
+    "status": "tested",
+    "refs": [
+     "browser: camera.mjs › made-by-others"
+    ],
+    "note": "*none*"
+   },
+   "code": [
+    "camera.dvr_settings command camera.notices()",
+    "camera.dvr_settings handler click (a)",
+    "camera.dvr_settings kit_api ui.madeByOthers"
+   ],
+   "parity": []
   }
  ],
  "parity_rows": [],
@@ -1163,6 +1183,15 @@
   "camera.camera_settings element select#select-rotation “Rotation”": [
    "CAM-15"
   ],
-  "camera.live kit_api ui.thisApp": "kit: This app ends Camera settings (the kit's ui.thisApp, kit ui.version 7, DESIGN.md v1.17), tested by core's gear tasks"
+  "camera.live kit_api ui.thisApp": "kit: This app ends Camera settings (the kit's ui.thisApp, kit ui.version 7, DESIGN.md v1.17), tested by core's gear tasks",
+  "camera.dvr_settings command camera.notices()": [
+   "CAM-35"
+  ],
+  "camera.dvr_settings handler click (a)": [
+   "CAM-35"
+  ],
+  "camera.dvr_settings kit_api ui.madeByOthers": [
+   "CAM-35"
+  ]
  }
 }

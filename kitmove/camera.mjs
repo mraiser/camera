@@ -265,6 +265,39 @@ export const tasks = [
     },
   },
   {
+    id: 'made-by-others', group: 'main', features: ['CAM-35'],
+    title: 'Settings › Recording names FFmpeg; About FFmpeg opens Made by others · Camera and Esc returns to ⚙; without FFmpeg the line says so, with no link',
+    run: async (t) => {
+      await t.open('/app/index.html', { settle: 300 });
+      await chooseCamera(t);
+      await home(t);
+      // ffmpeg is on the PATH here: the stand-in camera needs it too
+      await openSettings(t);
+      await t.see('Uses FFmpeg, found on this');
+      if (await t.eval(`typeof document.body.ui.madeByOthers == 'function'`)) {
+        await t.click('link', 'About FFmpeg');
+        await t.see('Made by others · Camera');
+        await t.see('ffmpeg at ');
+        await t.shot('about-ffmpeg');
+        await t.press('Escape');
+        await t.until(async () => t.eval(`!!document.activeElement&&document.activeElement.classList.contains('nb-hdr-gear')`), 'Escape to put the keyboard on ⚙', 5000);
+      } else {
+        // a kit without Made by others (before kit ui.version 11): the line alone
+        t.expect(!(await t.has('link', 'About FFmpeg')), 'About FFmpeg on a kit without ui.madeByOthers');
+        t.ctx.note = 'kit without ui.madeByOthers: the line alone';
+        await t.click('button', 'Cancel');
+      }
+      // no FFmpeg on this device: camera.notices answers no items
+      await t.intercept([{ cmd: 'camera.notices', action: 'answer', body: { status: 'ok', data: { device: 'device', term: 'software', before: [], line: '', items: [] } } }]);
+      await openSettings(t);
+      await t.see('FFmpeg isn’t on this device.');
+      t.expect(!(await t.has('link', 'About FFmpeg')), 'About FFmpeg with no FFmpeg');
+      await t.eval(`document.querySelector('.cs-ffmpeg').scrollIntoView({block:'center'}),0`);
+      await t.shot('no-ffmpeg');
+      await t.click('button', 'Cancel');
+    },
+  },
+  {
     id: 'phone', group: 'main', features: ['CAM-01', 'CAM-13'], viewport: [390, 844, true],
     title: 'On a phone: the picture, the tabs, and the settings',
     run: async (t) => {
