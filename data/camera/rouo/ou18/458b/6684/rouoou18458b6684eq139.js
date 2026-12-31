@@ -52,6 +52,10 @@ me.ready = function(){
   // the person's own device or a peer's: the first line names it
   if (ME.DATA.peer) peerName(function(n){ ME.querySelector('.cs-for').textContent = 'For the camera on ' + n + '.'; });
 
+  // Made by others (DESIGN.md §X.23): the FFmpeg line, for this device's
+  // Camera only (a peer's camera has its own)
+  if (!ME.DATA.peer) ffmpegLine();
+
   me.dvrBox.addEventListener('change', showRecording);
   me.motionBox.addEventListener('change', showRecording);
 
@@ -82,6 +86,39 @@ function peerName(cb){
       if (p && (p.id == ME.DATA.peer || p.uuid == ME.DATA.peer)) { cb(p.displayname || p.name || ME.DATA.peer); return; }
     }
     cb(ME.DATA.peer);
+  });
+}
+
+// Made by others (DESIGN.md §X.23): one line on FFmpeg, which Camera needs
+// for the live picture, recordings, still pictures and clips. Whether it's
+// on this device comes from camera.notices (found the way Camera runs it),
+// asked on every open, so a newly installed FFmpeg shows. "About FFmpeg"
+// opens the kit's notice only where the kit has it (ui.madeByOthers, kit
+// ui.version 11); on an older Newbound the line shows alone. The notice
+// takes this drawer's place, so Esc returns to ⚙, as the kit's own This app
+// row does.
+function ffmpegLine(){
+  json('../camera/notices', null, function(r){
+    if (!r || r.status != 'ok' || !r.data || !Array.isArray(r.data.items)) return;
+    var dev = r.data.device || 'device';
+    var found = r.data.items.some(function(i){ return i.id == 'ffmpeg'; });
+    var line = ME.querySelector('.cs-ffmpeg');
+    line.textContent = found
+      ? 'Uses FFmpeg, found on this ' + dev + ', for the live picture, recordings, still pictures and clips.'
+      : 'FFmpeg isn’t on this ' + dev + '. Without it, Camera can’t show or record anything. Camera never installs it for you.';
+    if (found && typeof ui.madeByOthers == 'function') {
+      var a = document.createElement('a');
+      a.href = '#';
+      a.className = 'cs-about';
+      a.textContent = 'About FFmpeg';
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        ui.madeByOthers({ app: 'camera', name: 'Camera', from: document.querySelector('.nb-hdr-gear') || a });
+      });
+      line.appendChild(document.createTextNode(' '));
+      line.appendChild(a);
+    }
+    line.hidden = false;
   });
 }
 
