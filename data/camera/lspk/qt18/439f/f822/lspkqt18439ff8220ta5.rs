@@ -219,6 +219,13 @@ fn open_camera(tpid:String) {
 
       o.push("--framerate".to_owned());
       o.push(fps.to_string());
+      // a keyframe every second: a live viewer starts at one, and the
+      // encoder's own default is one every 2 s or more
+      o.push("--intra".to_owned());
+      o.push(fps.max(1).to_string());
+      // hand each frame over as soon as it is encoded, not when the
+      // stdout buffer fills
+      o.push("--flush".to_owned());
       // repeat SPS/PPS with every intra frame: live viewers attach to the
       // fan-out mid-stream and cannot decode without in-band headers (the
       // DVR segmenter is immune - it attaches at stream start and bakes

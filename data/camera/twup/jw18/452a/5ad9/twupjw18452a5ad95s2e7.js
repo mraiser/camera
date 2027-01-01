@@ -187,6 +187,9 @@ function startMSE(){
       return;
     }
     me.msefailed = true;
+    // try video again now and then: a camera that was busy or slow to open
+    // (a snapshot held it) must not leave this tile on stills for good
+    me.retryMSE = Date.now() + 15000;
     next();
   }
 
@@ -251,13 +254,18 @@ function startMSE(){
       watchPause();
       return;
     }
+    // a live camera: stay within a few frames of the newest one. Far
+    // behind (a stall, a tab in the background): jump; a little behind:
+    // play slightly fast until caught up, which doesn't stutter
     try {
       if (video.buffered.length) {
         var edge = video.buffered.end(video.buffered.length-1);
-        if (edge - video.currentTime > 5) video.currentTime = edge - 0.5;
+        var behind = edge - video.currentTime;
+        if (behind > 1.5) { video.currentTime = edge - 0.1; video.playbackRate = 1; }
+        else video.playbackRate = behind > 0.3 ? 1.15 : 1;
       }
     } catch(e) {}
-  }, 2000);
+  }, 500);
 }
 
 function watchPause(){
@@ -292,6 +300,12 @@ function next(){
 img.addEventListener('load', function(){
   if (!img.getAttribute('src')) return;
   showConnecting(false);
+  // stills are the fallback: back to video once the retry time is up
+  if (me.msefailed && window.MediaSource && me.retryMSE && Date.now() > me.retryMSE) {
+    me.msefailed = false;
+    setTimeout(function(){ if (ME.isConnected && !me.pause) start(); }, 2000);
+    return;
+  }
   setTimeout(next, 2000);
 });
 img.addEventListener('error', function(){

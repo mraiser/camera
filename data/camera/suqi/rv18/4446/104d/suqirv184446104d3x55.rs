@@ -38,6 +38,11 @@ if is_libcamera(&device) {
   o.push_string("--camera");
   o.push_string(&camera_index(&device).to_string());
   o.push_string("-n");
+  // libcamera-still waits 5 s before taking the picture by default, and
+  // holds the camera all that time (live view can't open it meanwhile);
+  // 1 s is enough for exposure and white balance to settle
+  o.push_string("-t");
+  o.push_string("1000");
   o.push_string("--width");
   o.push_string(&width.to_string());
   o.push_string("--height");
