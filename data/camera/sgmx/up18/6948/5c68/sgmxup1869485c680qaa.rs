@@ -39,6 +39,12 @@ thread::spawn(move || {
   let h264 = is_libcamera(&device) || format == "H264".to_string() || video_encoder == "h264".to_string();
 
   let mut args:Vec<String> = Vec::new();
+  // low delay: no input buffering, and no 5 s of probing a raw H.264 pipe
+  // before the first byte goes out (ffmpeg still reads on until it has
+  // the SPS, which --inline repeats at every keyframe)
+  args.push("-fflags".to_string()); args.push("nobuffer".to_string());
+  args.push("-flags".to_string()); args.push("low_delay".to_string());
+  args.push("-analyzeduration".to_string()); args.push("100000".to_string());
   args.push("-framerate".to_string()); args.push(fps.to_string());
   if h264 { args.push("-f".to_string()); args.push("h264".to_string()); }
   else if format == "MJPG".to_string() { args.push("-f".to_string()); args.push("mjpeg".to_string()); }
@@ -58,7 +64,10 @@ thread::spawn(move || {
     args.push("-keyint_min".to_string()); args.push(fps.max(1).to_string());
     args.push("-sc_threshold".to_string()); args.push("0".to_string());
   }
-  args.push("-movflags".to_string()); args.push("frag_keyframe+empty_moov+default_base_moof".to_string());
+  // one fragment per frame, written out at once: the browser gets each
+  // frame as it is made, not a keyframe-to-keyframe chunk 1-2 s late
+  args.push("-movflags".to_string()); args.push("frag_every_frame+empty_moov+default_base_moof".to_string());
+  args.push("-flush_packets".to_string()); args.push("1".to_string());
   args.push("-f".to_string()); args.push("mp4".to_string());
   args.push("-".to_string());
 
@@ -100,11 +109,37 @@ thread::spawn(move || {
   // capture fan-out -> ffmpeg stdin. When the pump ends it drops ffmpeg
   // stdout, ffmpeg dies on the broken pipe, and this write fails.
   println!("Live viewer connected");
+  // An H.264 viewer joins the capture mid-stream: skip to the next SPS
+  // (--inline repeats it with every keyframe, once a second) so ffmpeg
+  // starts on a picture it can decode. Without this, the short probe above
+  // ends before it has seen one and ffmpeg gives up ("dimensions not set").
+  let find_sps = |b:&[u8]| -> Option<usize> {
+    let mut i = 0;
+    while i + 3 < b.len() {
+      if b[i] == 0 && b[i+1] == 0 && b[i+2] == 1 && (b[i+3] & 0x1f) == 7 { return Some(i); }
+      i += 1;
+    }
+    None
+  };
+  let mut synced = !h264;
+  let mut pending:Vec<u8> = Vec::new();
   let beat = Duration::from_millis(10);
   while inputstream.is_read_open() {
     let vec = inputstream.read(409600);
     if vec.len() > 0 {
-      if stdin.write_all(&vec).is_err() { break; }
+      let data = if synced { vec } else {
+        pending.extend_from_slice(&vec);
+        match find_sps(&pending) {
+          Some(i) => { synced = true; pending.split_off(i) }
+          None => {
+            // keep a start code split across two reads
+            let n = pending.len();
+            pending = pending.split_off(n - n.min(3));
+            continue;
+          }
+        }
+      };
+      if stdin.write_all(&data).is_err() { break; }
     }
     else {
       if pump.is_finished() { break; }
